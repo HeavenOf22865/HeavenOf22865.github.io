@@ -3,187 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>☆ December Holiday's Page ☆</title>
+    <title>Dess Holiday // December</title>
     <style>
-        /* ===== Y2K / WEBCORE RESET & BASE ===== */
+        /* ===== Y2K / RETRO WEB RESET ===== */
         * {
             box-sizing: border-box;
         }
 
         body {
-            background-color: #050510;
+            background-color: #1a1a1a;
             background-image: 
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px),
-                radial-gradient(circle at 30% 20%, #1a1a3a 0%, transparent 40%),
-                radial-gradient(circle at 70% 80%, #1a1a3a 0%, transparent 40%);
-            color: #c0c0d0;
+                repeating-linear-gradient(0deg, #111 0px, #111 2px, #1a1a1a 2px, #1a1a1a 4px),
+                repeating-linear-gradient(90deg, #111 0px, #111 2px, #1a1a1a 2px, #1a1a1a 4px);
+            background-size: 4px 4px;
+            color: #c0c0c0;
             font-family: 'Times New Roman', Times, serif;
             margin: 0;
             padding: 20px;
             min-height: 100vh;
-            cursor: default;
         }
 
-        /* ===== CUSTOM SCROLLBAR (WIN2000 STYLE) ===== */
-        ::-webkit-scrollbar {
-            width: 16px;
-            background: #c0c0c0;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #808080;
-            border: 2px outset #dfdfdf;
-        }
-
-        /* ===== MAIN CONTAINER ===== */
-        .win-container {
-            max-width: 850px;
+        /* ===== MAIN CONTAINER (TABLE-BASED LOOK) ===== */
+        .container {
+            max-width: 900px;
             margin: 0 auto;
-            background-color: #0a0a1a;
-            border: 3px ridge #4a4a6a;
-            box-shadow: 5px 5px 0px #000000, 0 0 30px rgba(0,0,0,0.9);
-            position: relative;
+            background-color: #222222;
+            border: 2px solid #4a0000;
+            padding: 2px;
         }
 
-        /* ===== FAKE WINDOW TITLE BAR ===== */
-        .title-bar {
-            background: linear-gradient(90deg, #000080, #1084d0);
-            color: white;
-            font-family: 'MS Sans Serif', 'Arial', sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 4px 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #4a4a6a;
+        /* ===== TABLE STYLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
         }
 
-        .title-bar .buttons span {
-            display: inline-block;
-            width: 16px;
-            height: 14px;
-            background: #c0c0c0;
-            border: 1px outset #dfdfdf;
-            margin-left: 2px;
+        td {
+            vertical-align: top;
+            padding: 8px;
+            border: 1px solid #333333;
+        }
+
+        /* ===== HEADER ===== */
+        .header-cell {
+            background-color: #0d0d0d;
+            border-bottom: 2px solid #4a0000;
             text-align: center;
-            line-height: 14px;
-            font-size: 10px;
-            color: black;
-            cursor: pointer;
+            padding: 20px 10px;
         }
 
-        /* ===== HEADER / BANNER ===== */
-        .header {
-            text-align: center;
-            padding: 20px 10px 10px 10px;
-            border-bottom: 2px dashed #3a3a5a;
-            background: #0e0e22;
-        }
-
-        h1 {
+        .header-cell h1 {
             font-family: 'Courier New', Courier, monospace;
-            color: #d0d0f0;
-            font-size: 2.8em;
+            color: #800000;
+            font-size: 2.5em;
             margin: 0;
-            text-shadow: 3px 3px 0 #000000, 0 0 15px #6a6aaa;
             letter-spacing: 4px;
             text-transform: uppercase;
         }
 
-        .subtitle {
+        .header-cell .subtitle {
             font-family: 'Courier New', Courier, monospace;
-            color: #7a7a9a;
-            font-size: 0.9em;
-            margin-top: 5px;
+            color: #555555;
+            font-size: 1em;
             font-style: italic;
-        }
-
-        /* ===== MARQUEE ===== */
-        .marquee-box {
-            background: #000000;
-            color: #ff6b6b;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 12px;
-            padding: 3px 0;
-            border-top: 1px solid #3a3a5a;
-            border-bottom: 1px solid #3a3a5a;
-            margin-bottom: 15px;
-            overflow: hidden;
-            white-space: nowrap;
+            margin-top: 5px;
         }
 
         /* ===== NAVIGATION ===== */
-        .nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 5px;
-            padding: 10px;
-            background-color: #12122a;
-            border: 1px solid #3a3a5a;
-            margin: 0 10px 15px 10px;
-            font-family: 'Courier New', Courier, monospace;
+        .nav-cell {
+            background-color: #1a1a1a;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #333;
         }
 
-        .nav a {
-            color: #a0a0d0;
+        .nav-cell a {
+            color: #999999;
             text-decoration: none;
-            padding: 4px 10px;
-            border: 1px solid #3a3a5a;
-            background: #0a0a1a;
+            font-family: 'Courier New', Courier, monospace;
             font-size: 13px;
+            margin: 0 10px;
+            padding: 2px 6px;
+            border: 1px solid transparent;
         }
 
-        .nav a:hover {
+        .nav-cell a:hover {
             color: #ffffff;
-            border: 1px dotted #6a6aaa;
-            background-color: #1a1a3a;
+            border: 1px solid #800000;
+            background-color: #330000;
         }
 
-        /* ===== GRID LAYOUT ===== */
-        .layout {
-            display: table;
-            width: 100%;
-            padding: 0 10px 10px 10px;
-        }
-
-        .sidebar, .main-content {
-            display: table-cell;
-            vertical-align: top;
-        }
-
+        /* ===== SIDEBAR ===== */
         .sidebar {
             width: 220px;
-            padding-right: 15px;
+            background-color: #1a1a1a;
         }
 
-        .main-content {
-            padding-left: 15px;
-            border-left: 1px solid #3a3a5a;
+        .sidebar-box {
+            background-color: #111111;
+            border: 1px solid #333333;
+            margin-bottom: 10px;
+            padding: 8px;
         }
 
-        /* ===== BOX STYLES ===== */
-        .box {
-            background: #0e0e22;
-            border: 1px solid #3a3a5a;
-            margin-bottom: 15px;
-            padding: 10px;
-            box-shadow: 2px 2px 0px #000000;
-        }
-
-        .box-title {
+        .sidebar-title {
             font-family: 'Courier New', Courier, monospace;
             font-weight: bold;
-            color: #d0d0f0;
-            font-size: 14px;
-            border-bottom: 1px dashed #3a3a5a;
-            margin-bottom: 8px;
-            padding-bottom: 3px;
+            color: #800000;
+            font-size: 12px;
             text-transform: uppercase;
+            border-bottom: 1px dashed #333333;
+            margin-bottom: 6px;
+            padding-bottom: 2px;
             letter-spacing: 1px;
         }
 
-        .box p {
+        .counter {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            color: #00ff00;
+            background-color: #000000;
+            border: 1px inset #333333;
+            padding: 4px;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        .sidebar-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-list a {
+            color: #999999;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .sidebar-list a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            background-color: #1a1a1a;
+        }
+
+        .content-box {
+            background-color: #111111;
+            border: 1px solid #333333;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .content-title {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #800000;
+            font-size: 14px;
+            border-bottom: 2px solid #4a0000;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .content-box p {
             margin: 5px 0;
             font-size: 14px;
             line-height: 1.4;
@@ -197,88 +189,60 @@
 
         .strikethrough {
             text-decoration: line-through;
-            color: #5a5a7a;
+            color: #666666;
         }
 
         .glitch {
             color: #ff6b6b;
             font-family: 'Courier New', Courier, monospace;
-            animation: glitch-anim 3s infinite;
         }
 
-        @keyframes glitch-anim {
-            0% { opacity: 1; }
-            50% { opacity: 0.7; text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; }
-            100% { opacity: 1; }
-        }
-
-        /* ===== SIDEBAR SPECIFIC ===== */
-        .avatar-box {
-            text-align: center;
-            padding: 15px 5px;
-            background: #000000;
-            border: 2px inset #3a3a5a;
-            margin-bottom: 15px;
-        }
-
-        .avatar-box img {
-            width: 100%;
-            max-width: 180px;
-            border: 1px solid #3a3a5a;
-            filter: grayscale(20%) contrast(1.1);
-        }
-
-        .status-text {
+        /* ===== MARQUEE ===== */
+        .marquee-box {
+            background-color: #000000;
+            color: #800000;
             font-family: 'Courier New', Courier, monospace;
             font-size: 11px;
-            color: #ff6b6b;
-            margin-top: 5px;
-        }
-
-        .counter {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 18px;
-            color: #00ff00;
-            background: #000000;
-            border: 1px inset #3a3a5a;
-            padding: 5px;
-            text-align: center;
-            letter-spacing: 3px;
-        }
-
-        .button-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            justify-content: center;
-        }
-
-        .button-links a {
-            display: inline-block;
-            background: #1a1a3a;
-            border: 1px outset #4a4a6a;
-            color: #a0a0d0;
-            font-family: 'MS Sans Serif', sans-serif;
-            font-size: 10px;
-            padding: 2px 5px;
-            text-decoration: none;
-        }
-
-        .button-links a:active {
-            border: 1px inset #4a4a6a;
+            padding: 3px 0;
+            border-top: 1px solid #333333;
+            border-bottom: 1px solid #333333;
+            margin-bottom: 10px;
+            overflow: hidden;
+            white-space: nowrap;
         }
 
         /* ===== UPDATE LOG ===== */
         .update-entry {
             font-size: 12px;
             font-family: 'Courier New', Courier, monospace;
-            border-bottom: 1px dotted #3a3a5a;
-            padding-bottom: 5px;
-            margin-bottom: 5px;
+            border-bottom: 1px dotted #333333;
+            padding-bottom: 4px;
+            margin-bottom: 4px;
         }
 
         .update-date {
-            color: #6a6a9a;
+            color: #666666;
+        }
+
+        /* ===== LINKS ===== */
+        .link-list {
+            list-style-type: square;
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        .link-list li {
+            margin-bottom: 4px;
+        }
+
+        .link-list a {
+            color: #999999;
+            text-decoration: none;
+        }
+
+        .link-list a:hover {
+            color: #ffffff;
+            text-decoration: underline;
         }
 
         /* ===== FOOTER ===== */
@@ -286,197 +250,194 @@
             text-align: center;
             font-family: 'Courier New', Courier, monospace;
             font-size: 10px;
-            color: #5a5a7a;
-            border-top: 1px solid #3a3a5a;
+            color: #555555;
+            border-top: 2px solid #4a0000;
             padding: 10px;
             margin-top: 10px;
-            background: #050510;
+            background-color: #0d0d0d;
         }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 700px) {
-            .layout {
+            td {
                 display: block;
+                width: 100%;
             }
             .sidebar {
                 width: 100%;
-                padding-right: 0;
-                margin-bottom: 15px;
-            }
-            .main-content {
-                padding-left: 0;
-                border-left: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- FAKE WINDOW BORDER -->
-    <div class="win-container">
-        <!-- TITLE BAR -->
-        <div class="title-bar">
-            <div>📁 C:\Hometown\Dess_Holiday.html</div>
-            <div class="buttons">
-                <span>_</span>
-                <span>□</span>
-                <span>×</span>
-            </div>
-        </div>
-
-        <!-- HEADER -->
-        <div class="header">
-            <h1>Dess Holiday</h1>
-            <div class="subtitle">...still waiting by the door...</div>
-        </div>
-
-        <!-- MARQUEE -->
-        <div class="marquee-box">
-            <marquee scrollamount="3">☆ WELCOME TO MY PAGE ☆ THIS SITE IS A WORK IN PROGRESS ☆ DO NOT FORGET ME ☆ SIGN THE GUESTBOOK IF YOU REMEMBER ☆</marquee>
-        </div>
-
-        <!-- NAVIGATION -->
-        <div class="nav">
-            <a href="#about">About Me</a>
-            <a href="#sister">My Sister</a>
-            <a href="#music">Music</a>
-            <a href="#diary">Diary</a>
-            <a href="#links">Links</a>
-        </div>
-
-        <!-- MAIN LAYOUT -->
-        <div class="layout">
-            <!-- SIDEBAR -->
-            <div class="sidebar">
-                <!-- AVATAR / STATUS -->
-                <div class="avatar-box">
-                    <img src="https://placehold.co/180x200/1a1a3a/c0c0d0?text=avatar.png" alt="Dess Avatar">
-                    <div class="status-text">STATUS: MISSING</div>
-                </div>
-
-                <!-- VISITOR COUNTER -->
-                <div class="box">
-                    <div class="box-title">Visitor Count</div>
-                    <div class="counter">0 0 1 2 4 8</div>
-                    <div style="font-size:10px; text-align:center; color:#5a5a7a; margin-top:5px;">You are the only one here.</div>
-                </div>
-
-                <!-- QUICK LINKS -->
-                <div class="box">
-                    <div class="box-title">Navigate</div>
-                    <div style="display:flex; flex-direction:column; gap:4px;">
-                        <a href="#" style="color:#a0a0d0; font-size:13px;">» Home</a>
-                        <a href="#" style="color:#a0a0d0; font-size:13px;">» About Me</a>
-                        <a href="#" style="color:#a0a0d0; font-size:13px;">» My Guitar</a>
-                        <a href="#" style="color:#a0a0d0; font-size:13px;">» Guestbook</a>
-                        <a href="#" style="color:#a0a0d0; font-size:13px;">» Updates</a>
+    <div class="container">
+        <!-- HEADER ROW -->
+        <table>
+            <tr>
+                <td colspan="2" class="header-cell">
+                    <h1>Dess Holiday</h1>
+                    <div class="subtitle">...still waiting by the door...</div>
+                </td>
+            </tr>
+            <!-- NAV ROW -->
+            <tr>
+                <td colspan="2" class="nav-cell">
+                    <a href="#about">About Me</a> |
+                    <a href="#sister">My Sister</a> |
+                    <a href="#music">Music</a> |
+                    <a href="#diary">Diary</a> |
+                    <a href="#links">Links</a>
+                </td>
+            </tr>
+            <!-- MARQUEE ROW -->
+            <tr>
+                <td colspan="2">
+                    <div class="marquee-box">
+                        <marquee scrollamount="3">☆ WELCOME TO MY PAGE ☆ THIS SITE IS A WORK IN PROGRESS ☆ DO NOT FORGET ME ☆ SIGN THE GUESTBOOK IF YOU REMEMBER ☆</marquee>
                     </div>
-                </div>
+                </td>
+            </tr>
+        </table>
 
-                <!-- BADGES -->
-                <div class="box">
-                    <div class="box-title">Badges</div>
-                    <div class="button-links">
-                        <a href="#">Punk Rock</a>
-                        <a href="#">Big Sister</a>
-                        <a href="#">Hometown</a>
-                        <a href="#">Lost</a>
+        <!-- MAIN LAYOUT TABLE -->
+        <table>
+            <tr>
+                <!-- SIDEBAR -->
+                <td class="sidebar">
+                    <!-- AVATAR / STATUS -->
+                    <div class="sidebar-box">
+                        <div class="sidebar-title">Status</div>
+                        <div style="text-align:center; padding: 10px; background: #000; border: 1px solid #333;">
+                            <span style="color: #ff6b6b; font-family: 'Courier New', monospace; font-size: 12px;">MISSING</span>
+                        </div>
                     </div>
-                </div>
 
-                <!-- UPDATE LOG -->
-                <div class="box">
-                    <div class="box-title">Updates</div>
-                    <div class="update-entry">
-                        <div class="update-date">202X-12-24</div>
-                        <div>Added a new poem. - N</div>
+                    <!-- VISITOR COUNTER -->
+                    <div class="sidebar-box">
+                        <div class="sidebar-title">Visitor Count</div>
+                        <div class="counter">0 0 1 2 4 8</div>
+                        <div style="font-size:10px; text-align:center; color:#555; margin-top:5px;">You are the only one here.</div>
                     </div>
-                    <div class="update-entry">
-                        <div class="update-date">202X-11-02</div>
-                        <div>Uploaded more guitar tabs.</div>
+
+                    <!-- NAVIGATION LIST -->
+                    <div class="sidebar-box">
+                        <div class="sidebar-title">Navigate</div>
+                        <ul class="sidebar-list">
+                            <li><a href="#">» Home</a></li>
+                            <li><a href="#about">» About Me</a></li>
+                            <li><a href="#music">» My Guitar</a></li>
+                            <li><a href="#">» Guestbook</a></li>
+                            <li><a href="#diary">» Diary</a></li>
+                            <li><a href="#">» Updates</a></li>
+                        </ul>
                     </div>
-                    <div class="update-entry">
-                        <div class="update-date">202X-09-15</div>
-                        <div>Where did the time go?</div>
+
+                    <!-- BADGES -->
+                    <div class="sidebar-box">
+                        <div class="sidebar-title">Badges</div>
+                        <div style="font-family: 'Courier New', monospace; font-size: 10px; color: #999; text-align: center;">
+                            [ Punk Rock ]<br>
+                            [ Big Sister ]<br>
+                            [ Hometown ]<br>
+                            [ Lost ]
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- MAIN CONTENT -->
-            <div class="main-content">
-                <!-- ABOUT ME -->
-                <div class="box" id="about">
-                    <div class="box-title">About Me</div>
-                    <p>
-                        Hey. My name is <span class="highlight">December Holiday</span>, but everyone calls me <span class="highlight">Dess</span>. I'm the older sister of Noelle. I live in Hometown. It's quiet here. <span class="glitch">Too quiet.</span>
-                    </p>
-                    <p>
-                        I like punk rock, playing my guitar, and hanging out with my friends. I used to spend a lot of time by the lake with Asriel and Kris. We'd wonder what was on the other side. I still wonder.
-                    </p>
-                    <p>
-                        I'm not sure how long this page has been up. The HTML is a little rusty. If you're reading this, <span class="highlight">please leave a comment</span> so I know you were here.
-                    </p>
-                </div>
-
-                <!-- MY SISTER -->
-                <div class="box" id="sister">
-                    <div class="box-title">My Sister</div>
-                    <p>
-                        Noelle is the best. She's a little shy, but she's got a good heart. I'd do anything to protect her. We used to watch horror movies together. They always reminded me of the time we spent together. <span class="glitch">I hope she's doing okay.</span>
-                    </p>
-                    <p>
-                        She wrote me a poem once. It said: <em>"Hey, look, Elly! Yours has more hidden underneath!"</em> I still think about that.
-                    </p>
-                </div>
-
-                <!-- MUSIC -->
-                <div class="box" id="music">
-                    <div class="box-title">Music</div>
-                    <p>
-                        Music is everything to me. I've got a bunch of old records under my bed. Mostly punk rock. It's loud, it's raw, it makes sense. I also play the guitar. It's my favorite. I used to play it in the living room until someone told me to stop. <span class="strikethrough">(It's fine.)</span>
-                    </p>
-                    <p>
-                        I've got a violin and a flute too, but the guitar is the one that actually feels like me.
-                    </p>
-                    <div style="margin-top:10px; padding:8px; background:#000; border:1px solid #3a3a5a; text-align:center;">
-                        <span style="font-family:'Courier New', monospace; color:#00ff00;">Now Playing: findher.mp3</span>
+                    <!-- UPDATE LOG -->
+                    <div class="sidebar-box">
+                        <div class="sidebar-title">Updates</div>
+                        <div class="update-entry">
+                            <div class="update-date">202X-12-24</div>
+                            <div>Added a new poem. - N</div>
+                        </div>
+                        <div class="update-entry">
+                            <div class="update-date">202X-11-02</div>
+                            <div>Uploaded more guitar tabs.</div>
+                        </div>
+                        <div class="update-entry">
+                            <div class="update-date">202X-09-15</div>
+                            <div>Where did the time go?</div>
+                        </div>
                     </div>
-                </div>
+                </td>
 
-                <!-- DIARY -->
-                <div class="box" id="diary">
-                    <div class="box-title">Diary</div>
-                    <p>
-                        <strong>Entry 01:</strong> The door is still closed. I've been waiting for a while. The town feels different. <span class="glitch">Empty.</span>
-                    </p>
-                    <p>
-                        <strong>Entry 02:</strong> I tried to call Noelle. The line was dead. The wind outside sounds like a guitar string breaking.
-                    </p>
-                    <p>
-                        <strong>Entry 03:</strong> I don't know where I am. <span class="highlight">But I know I was here.</span>
-                    </p>
-                </div>
+                <!-- MAIN CONTENT -->
+                <td class="main-content">
+                    <!-- ABOUT ME -->
+                    <div class="content-box" id="about">
+                        <div class="content-title">About Me</div>
+                        <p>
+                            Hey. My name is <span class="highlight">December Holiday</span>, but everyone calls me <span class="highlight">Dess</span>. I'm the older sister of Noelle. I live in Hometown. It's quiet here. <span class="glitch">Too quiet.</span>
+                        </p>
+                        <p>
+                            I like punk rock, playing my guitar, and hanging out with my friends. I used to spend a lot of time by the lake with Asriel and Kris. We'd wonder what was on the other side. I still wonder.
+                        </p>
+                        <p>
+                            I'm not sure how long this page has been up. The HTML is a little rusty. If you're reading this, <span class="highlight">please leave a comment</span> so I know you were here.
+                        </p>
+                    </div>
 
-                <!-- LINKS -->
-                <div class="box" id="links">
-                    <div class="box-title">Links</div>
-                    <p style="text-align:center;">
-                        <a href="#" style="color:#a0a0d0;">The Holiday Manor</a> | 
-                        <a href="#" style="color:#a0a0d0;">Hometown Gazette</a> | 
-                        <a href="#" style="color:#a0a0d0;">My Guestbook</a>
-                    </p>
-                    <p style="text-align:center; font-size:11px; color:#5a5a7a;">
-                        (Some links may be broken. I'm sorry.)
-                    </p>
-                </div>
-            </div>
-        </div>
+                    <!-- MY SISTER -->
+                    <div class="content-box" id="sister">
+                        <div class="content-title">My Sister</div>
+                        <p>
+                            Noelle is the best. She's a little shy, but she's got a good heart. I'd do anything to protect her. We used to watch horror movies together. They always reminded me of the time we spent together. <span class="glitch">I hope she's doing okay.</span>
+                        </p>
+                        <p>
+                            She wrote me a poem once. It said: <em>"Hey, look, Elly! Yours has more hidden underneath!"</em> I still think about that.
+                        </p>
+                    </div>
+
+                    <!-- MUSIC -->
+                    <div class="content-box" id="music">
+                        <div class="content-title">Music</div>
+                        <p>
+                            Music is everything to me. I've got a bunch of old records under my bed. Mostly punk rock. It's loud, it's raw, it makes sense. I also play the guitar. It's my favorite. I used to play it in the living room until someone told me to stop. <span class="strikethrough">(It's fine.)</span>
+                        </p>
+                        <p>
+                            I've got a violin and a flute too, but the guitar is the one that actually feels like me.
+                        </p>
+                        <div style="margin-top:10px; padding:8px; background:#000; border:1px solid #333; text-align:center;">
+                            <span style="font-family:'Courier New', monospace; color:#00ff00;">Now Playing: findher.mp3</span>
+                        </div>
+                    </div>
+
+                    <!-- DIARY -->
+                    <div class="content-box" id="diary">
+                        <div class="content-title">Diary</div>
+                        <p>
+                            <strong>Entry 01:</strong> The door is still closed. I've been waiting for a while. The town feels different. <span class="glitch">Empty.</span>
+                        </p>
+                        <p>
+                            <strong>Entry 02:</strong> I tried to call Noelle. The line was dead. The wind outside sounds like a guitar string breaking.
+                        </p>
+                        <p>
+                            <strong>Entry 03:</strong> I don't know where I am. <span class="highlight">But I know I was here.</span>
+                        </p>
+                    </div>
+
+                    <!-- LINKS -->
+                    <div class="content-box" id="links">
+                        <div class="content-title">Links</div>
+                        <ul class="link-list">
+                            <li><a href="#">The Holiday Manor</a></li>
+                            <li><a href="#">Hometown Gazette</a></li>
+                            <li><a href="#">My Guestbook</a></li>
+                        </ul>
+                        <p style="text-align:center; font-size:11px; color:#555;">
+                            (Some links may be broken. I'm sorry.)
+                        </p>
+                    </div>
+                </td>
+            </tr>
+        </table>
 
         <!-- FOOTER -->
         <div class="footer">
             Best viewed in Internet Explorer 5.0 at 800x600 resolution.<br>
             © 200X December Holiday. All rights reserved. <br>
-            <span style="color:#3a3a5a;">This page is a memory. Please do not forget.</span>
+            <span style="color:#333;">This page is a memory. Please do not forget.</span>
         </div>
     </div>
 
