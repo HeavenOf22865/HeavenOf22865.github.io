@@ -3,399 +3,331 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOSTGIRL.NET // 404</title>
+<title>~* december // 1225 *~</title>
 <style>
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #7c858e;
-    /* Перспективный шахматный пол + туманное небо как на твоём рабочем столе */
+    background-color: #080506;
     background-image:
-      linear-gradient(to bottom, #9da5ad 0%, #6d747a 46%, transparent 46%),
-      repeating-conic-gradient(#111 0% 25%, #f2f2f2 0% 50%);
-    background-size: 100% 100%, 64px 64px;
-    background-position: 0 0, center bottom;
+      radial-gradient(circle at 50% 20%, #260707 0%, #070404 75%),
+      repeating-linear-gradient(90deg, rgba(90, 18, 18, 0.08) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(0deg, rgba(90, 18, 18, 0.08) 0 1px, transparent 1px 28px);
     font-family: "Courier New", monospace;
     font-size: 12px;
-    color: #d8d8d8;
+    color: #d4cccc;
     display: flex;
     justify-content: center;
-    padding: 18px 12px 48px;
+    padding: 28px 12px;
   }
 
-  /* Внешнее окно в точных цветах Win2000 со 2-го скрина */
-  .w2k-frame {
+  /* Главный контейнер страницы 2000-х */
+  .page {
     width: 100%;
-    max-width: 620px;
-    background: #c0c0c0;
-    border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
-    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 12px rgba(0,0,0,0.45);
-    padding: 3px;
+    max-width: 680px;
+    background: #0d0707;
+    border: 2px solid #4a1010;
+    box-shadow: 0 0 24px rgba(90, 12, 12, 0.35);
+    padding: 10px;
   }
 
-  .title-bar {
-    background: linear-gradient(90deg, #0a246a, #a6caf0);
-    color: #ffffff;
-    font-family: "Tahoma", sans-serif;
+  /* Системные 3D-панели тёмной темы Win98/2000 */
+  .sys-panel {
+    background: #7E7C7C;
+    border: 1px solid;
+    border-color: #B6B4B4 #1E1D1D #1E1D1D #B6B4B4;
+    box-shadow: inset 1px 1px 0 #9A9898, inset -1px -1px 0 #4C4A4A;
+    color: #000000;
+    font-family: "Tahoma", "MS Sans Serif", sans-serif;
+  }
+
+  .sys-bar {
+    background: linear-gradient(90deg, #3b0808, #5c1616);
+    color: #E0E0E0;
     font-weight: bold;
     font-size: 11px;
     padding: 3px 6px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
   }
 
-  .win-btns { display: flex; gap: 2px; }
-  .win-btns span {
-    background: #c0c0c0;
-    color: #000;
-    border: 1px solid;
-    border-color: #fff #404040 #404040 #fff;
-    width: 15px; height: 14px;
-    font-size: 10px;
-    line-height: 11px;
-    text-align: center;
-  }
-
-  /* Адресная строка как на 1-м скрине */
-  .addr-bar {
-    background: #c0c0c0;
-    border-bottom: 1px solid #808080;
-    padding: 4px 6px;
+  /* Шапка страницы */
+  .header-banner {
+    background: #1f0505;
+    border: 1px solid #5a1212;
+    padding: 12px 14px;
+    margin-bottom: 10px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    color: #000;
-    font-family: "Tahoma", sans-serif;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .site-title {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #c95b5b;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .site-sub {
+    color: #7d5252;
     font-size: 11px;
   }
-  .addr-input {
-    flex: 1;
-    background: #ffffff;
-    border: 1px solid;
-    border-color: #808080 #fff #fff #808080;
-    padding: 2px 6px;
-    color: #000;
-    font-family: "Courier New", monospace;
+
+  /* Бегущая строка начала 2000-х */
+  .marquee-wrap {
+    background: #140404;
+    border: 1px solid #3d0c0c;
+    color: #a84a4a;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 
-  /* Чёрное полотно Straw.Page внутри */
-  .canvas {
-    background: #050505;
-    border: 2px inset #808080;
-    position: relative;
-  }
-
-  /* Верхний блок 404 + FIND ME */
-  .hero {
+  /* Основная табличная сетка */
+  .grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    border-bottom: 2px solid #2a2a2a;
-    background: #c5ded3;
-    color: #0a1410;
+    grid-template-columns: 220px 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
-  .hero-left {
-    padding: 12px;
-    border-right: 1px solid #7d968c;
+  .left-col, .right-col {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-  }
-  .err-title {
-    font-family: "Tahoma", sans-serif;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 0.5px;
+    gap: 10px;
   }
 
-  /* Слот под главный арт с уголками-рамками как на 1-м скрине */
-  .art-slot {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #111;
-    margin-top: 10px;
+  /* Аватар в рамке Win2000 */
+  .avatar-box {
+    padding: 6px;
+    text-align: center;
+  }
+  .avatar-frame {
+    border: 1px solid;
+    border-color: #4C4A4A #B6B4B4 #B6B4B4 #4C4A4A;
+    box-shadow: inset 1px 1px 0 #1E1D1D;
+    background: #000;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    margin-bottom: 6px;
   }
-  .art-slot img {
+  .avatar-frame img {
     width: 100%; height: 100%;
     object-fit: cover;
     display: block;
+    filter: contrast(1.08) saturate(0.9);
   }
-  .art-slot::before, .art-slot::after {
-    content: "";
-    position: absolute;
-    width: 14px; height: 14px;
-    border: 4px solid #2b453b;
-    pointer-events: none;
-  }
-  .art-slot::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-  .art-slot::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-
-  .hero-right {
-    display: flex;
-    flex-direction: column;
-  }
-  .not-found-bar {
-    background: #e6f2ed;
-    border-bottom: 1px solid #7d968c;
-    padding: 4px 8px;
+  .status-tag {
+    background: #2b0606;
+    color: #d98282;
+    font-family: "Courier New", monospace;
     font-size: 11px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .find-me-box {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .find-me {
-    font-family: "Impact", "Arial Black", sans-serif;
-    font-size: 36px;
-    color: #080808;
-    transform: rotate(-14deg);
-    letter-spacing: 2px;
+    padding: 3px;
+    border: 1px solid #5a1212;
   }
 
-  /* Интро-полоса под шапкой */
-  .intro-strip {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    border-bottom: 1px solid #262626;
-  }
-  .intro-text {
-    grid-column: 2;
-    padding: 12px 14px;
-    font-size: 11px;
-    line-height: 1.45;
-    color: #9eaba5;
-    text-transform: uppercase;
-  }
-
-  /* Основная 2-колоночная сетка */
-  .columns {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    border-bottom: 1px solid #262626;
-  }
-
-  .col-left {
-    border-right: 1px solid #262626;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .col-block { padding: 14px; }
-
-  .sec-head {
-    color: #98b5a8;
-    text-decoration: underline;
-    font-size: 12px;
-    margin-bottom: 10px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-
-  .col-left p, .col-right p {
-    margin: 0 0 10px;
-    font-size: 11px;
-    line-height: 1.45;
-    color: #8a9490;
-    text-transform: uppercase;
-  }
-
-  .bottom-art {
-    background: #ffffff;
-    border-top: 1px solid #262626;
-    height: 150px;
-    overflow: hidden;
-  }
-  .bottom-art img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .col-right { padding: 14px; }
-  .col-right .sec-head { text-align: right; }
-
-  /* Сетка кнопок 2x2 как на 1-м скрине */
-  .btn-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 24px;
-    padding: 22px 32px;
-  }
-  .retro-link {
-    border: 1px solid #7d8c85;
-    background: #0a0a0a;
-    color: #98b5a8;
-    text-align: center;
-    padding: 7px 10px;
+  /* Системные кнопки-ссылки */
+  .nav-box { padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .sys-btn {
+    background: #7E7C7C;
+    border: 1px solid;
+    border-color: #B6B4B4 #1E1D1D #1E1D1D #B6B4B4;
+    box-shadow: inset 1px 1px 0 #9A9898, inset -1px -1px 0 #4C4A4A;
+    color: #000000;
     text-decoration: none;
-    font-size: 12px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    display: block;
+  }
+  .sys-btn:hover {
+    background: #4a0e0e;
+    color: #E0E0E0;
+  }
+  .sys-btn:active {
+    background: #686666;
+    border-color: #1E1D1D #B6B4B4 #B6B4B4 #1E1D1D;
+  }
+
+  /* Текстовые секции (бордовый + тёмный металл) */
+  .crimson-box {
+    background: #140606;
+    border: 1px solid #4a1010;
+    padding: 12px;
+  }
+  .sec-title {
+    color: #b84b4b;
+    border-bottom: 1px dashed #4a1010;
+    padding-bottom: 4px;
+    margin: 0 0 8px;
+    font-size: 13px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: 0.15s;
   }
-  .retro-link:hover {
-    background: #0a246a;
-    color: #ffffff;
-    border-color: #a6caf0;
+  .crimson-box p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+    color: #c2b2b2;
   }
+  .dim { color: #7a5c5c; font-size: 11px; }
 
-  /* Нижняя бегущая полоса FIND HER */
-  .bottom-ticker {
-    border-top: 1px solid #262626;
-    padding: 8px 14px;
-    display: flex;
-    justify-content: space-between;
-    color: #6b7872;
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  /* Панель задач Win2000 внизу страницы */
-  .taskbar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: 26px;
-    background: #c0c0c0;
-    border-top: 2px solid #ffffff;
+  /* Встроенный CD-плеер как на твоём 1-м арте */
+  .cd-body {
+    padding: 8px;
     display: flex;
     align-items: center;
-    padding: 2px 4px;
-    font-family: "Tahoma", sans-serif;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cd-screen {
+    flex: 1;
+    background: #9A9898;
+    border: 1px solid;
+    border-color: #4C4A4A #B6B4B4 #B6B4B4 #4C4A4A;
+    box-shadow: inset 1px 1px 0 #1E1D1D;
+    padding: 4px 6px;
+    font-family: "Courier New", monospace;
     font-size: 11px;
-    color: #000;
-    z-index: 50;
-  }
-  .start-btn {
-    border: 1px solid;
-    border-color: #fff #404040 #404040 #fff;
-    padding: 1px 6px;
-    font-weight: bold;
-    margin-right: 6px;
-  }
-  .task-tab {
-    border: 1px solid;
-    border-color: #404040 #fff #fff #404040;
-    background: #dfdfdf;
-    padding: 1px 10px;
-  }
-  .tray {
-    margin-left: auto;
-    border: 1px inset #808080;
-    padding: 1px 8px;
   }
 
-  @media (max-width: 560px) {
-    .hero, .intro-strip, .columns { grid-template-columns: 1fr; }
-    .intro-text { grid-column: 1; }
-    .col-left { border-right: 0; border-bottom: 1px solid #262626; }
-    .btn-grid { padding: 16px; }
+  /* Мини-галерея */
+  .art-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .art-strip img {
+    width: 100%; height: 95px;
+    object-fit: cover;
+    border: 1px solid #5a1212;
+    display: block;
+    filter: saturate(0.85);
+  }
+  .art-strip img:hover { filter: none; border-color: #b84b4b; }
+
+  /* Нижний счётчик посещений 2000-х */
+  .footer {
+    border-top: 1px solid #3d0c0c;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #7d5252;
+  }
+  .hit-counter {
+    background: #000;
+    border: 1px solid #5a1212;
+    color: #c94a4a;
+    padding: 2px 6px;
+    letter-spacing: 2px;
+    font-weight: bold;
+  }
+
+  @media (max-width: 580px) {
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<div class="w2k-frame">
-  <!-- Заголовок окна со 2-го скрина -->
-  <div class="title-bar">
-    <span>LOSTGIRL.NET - Microsoft Internet Explorer</span>
-    <div class="win-btns"><span>_</span><span>□</span><span>×</span></div>
+<div class="page">
+  <!-- Баннер сайта 2000-х -->
+  <div class="header-banner">
+    <div>
+      <div class="site-title">LOSTGIRL // 1225</div>
+      <div class="site-sub">personal archive • best viewed in 1024x768</div>
+    </div>
+    <div class="status-tag">SIGNAL: WEAK</div>
   </div>
 
-  <!-- Адресная строка -->
-  <div class="addr-bar">
-    <span>Address</span>
-    <div class="addr-input">http://lostgirl.net</div>
+  <!-- Бегущая строка -->
+  <div class="marquee-wrap">
+    <marquee scrollamount="4">*** WHEN YOU HAVE A BAT, EVERYTHING LOOKS LIKE A BALL *** DO NOT STAND BY MY GRAVE AND CRY *** LAST UPDATED: DEC 25 200X ***</marquee>
   </div>
 
-  <!-- Чёрное полотно Straw.Page -->
-  <div class="canvas">
-    <!-- Шапка 404 + FIND ME -->
-    <div class="hero">
-      <div class="hero-left">
-        <div class="err-title">HTTP 404 - NOT FOUND</div>
-        <div class="art-slot">
-          <!-- Вставь сюда свой главный арт -->
-          <img src="https://placehold.co" alt="main art">
+  <!-- Табличная 2-колоночная раскладка -->
+  <div class="grid">
+    <!-- Левая колонка: аватар + навигация Win2000 -->
+    <div class="left-col">
+      <div class="sys-panel">
+        <div class="sys-bar"><span>user_1225.bmp</span><span>x</span></div>
+        <div class="avatar-box">
+          <div class="avatar-frame">
+            <!-- Вставь сюда свой арт -->
+            <img src="https://placehold.co" alt="avatar">
+          </div>
+          <div class="status-tag">STATUS: MISSING</div>
         </div>
       </div>
-      <div class="hero-right">
-        <div class="not-found-bar">
-          <span>not be found</span>
-          <span>The page cannot be found 🔍</span>
-        </div>
-        <div class="find-me-box">
-          <div class="find-me">FIND ME</div>
+
+      <div class="sys-panel">
+        <div class="sys-bar"><span>links.dir</span><span>_</span></div>
+        <div class="nav-box">
+          <a href="#" class="sys-btn">TWITTER / X</a>
+          <a href="#" class="sys-btn">STEAM</a>
+          <a href="#" class="sys-btn">TELEGRAM</a>
+          <a href="#" class="sys-btn">SOUNDCLOUD</a>
         </div>
       </div>
     </div>
 
-    <!-- Интро-блок -->
-    <div class="intro-strip">
-      <div class="intro-text">
-        HELLO!!! I'M DESS, AKA DECEMBER.. WRITE YOUR SHORT INTRO HERE. A SMALL ARCHIVE LEFT BEHIND IN THE STATIC.
+    <!-- Правая колонка: инфо, CD-плеер, галерея -->
+    <div class="right-col">
+      <div class="crimson-box">
+        <h2 class="sec-title">about_me.txt</h2>
+        <p>hello. i'm dess (december). write your own bio here — interests, music, whatever you want.</p>
+        <p class="dim">red guitar, aluminum bat, worn flannel. some sectors of this drive are corrupted and won't load anymore.</p>
       </div>
-    </div>
 
-    <!-- Две колонки как на 1-м скрине -->
-    <div class="columns">
-      <div class="col-left">
-        <div class="col-block">
-          <div class="sec-head">SPECIAL INTEREST</div>
-          <p>I LOVE RPG TYPE GAMES &amp; LATE NIGHT STATIC.</p>
-          <p>GUITARIST / NOISE MAKER.</p>
-          <p>HAVE A LOT OF MUSIC I CAN HYPERFIXATE ON FOR HOURS.</p>
-        </div>
-        <div class="bottom-art">
-          <!-- Вставь сюда второй арт -->
-          <img src="https://placehold.co" alt="second art">
+      <!-- Мини CD-плеер в стиле Win2000 (как на 1-м скрине) -->
+      <div class="sys-panel">
+        <div class="sys-bar"><span>💿 CD Player</span><span>x</span></div>
+        <div class="cd-body">
+          <div class="cd-screen" id="track">Track 01: Helena (Demo) [03:22]</div>
+          <button class="sys-btn" style="width:auto;" onclick="nextTrack()">▶|</button>
         </div>
       </div>
 
-      <div class="col-right">
-        <div class="sec-head">DO NOT APPROACH</div>
-        <p>WRITE YOUR DNI / BOUNDARIES HERE. KEEP IT SHORT AND CLEAR FOR VISITORS.</p>
-        <br>
-        <div class="sec-head">EXTRA THINGS TO NOTE</div>
-        <p>STATUS: LOST SIGNAL [12/25].</p>
-        <p>RED GUITAR, ALUMINUM BAT, WORN FLANNEL. SOME MEMORIES ARE MISSING FROM THIS DRIVE.</p>
+      <div class="crimson-box">
+        <h2 class="sec-title">notes &amp; boundaries</h2>
+        <p>• write your dni / info list here.<br>• second line of your personal notes.<br>• keep it short and clean.</p>
+        <div class="art-strip">
+          <img src="https://placehold.co" alt="01">
+          <img src="https://placehold.co" alt="02">
+          <img src="https://placehold.co" alt="03">
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Сетка кнопок 2x2 -->
-    <div class="btn-grid">
-      <a href="#" class="retro-link">TWITTER!</a>
-      <a href="#" class="retro-link">STEAM!</a>
-      <a href="#" class="retro-link">YOUTUBE!</a>
-      <a href="#" class="retro-link">SOUNDCLOUD!</a>
-    </div>
-
-    <!-- Нижняя полоса -->
-    <div class="bottom-ticker">
-      <span>FIND HER</span>
-      <span>FIND HER</span>
-      <span>FIND HER</span>
-      <span>FIND HER</span>
-    </div>
+  <!-- Футер со счётчиком посетителей из 2000-х -->
+  <div class="footer">
+    <span>hosted on geocities // no signal</span>
+    <div>visitors: <span class="hit-counter">001225</span></div>
   </div>
 </div>
 
-<!-- Нижняя панель задач как на 2-м скрине -->
-<div class="taskbar">
-  <div class="start-btn">❖ Start</div>
-  <div class="task-tab">LOSTGIRL.NET</div>
-  <div class="tray">12:25 PM</div>
-</div>
+<script>
+  const tracks = [
+    "Track 01: Helena (Demo) [03:22]",
+    "Track 02: Lost_Girl.wav [02:25]",
+    "Track 03: Static_Noise [??:??]"
+  ];
+  let t = 0;
+  function nextTrack() {
+    t = (t + 1) % tracks.length;
+    document.getElementById("track").textContent = tracks[t];
+  }
+</script>
 
 </body>
 </html>
