@@ -1,215 +1,336 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>[PAGE_TITLE]</title>
-    <style>
-        /* Единственный современный CSS, чтобы фон работал корректно */
-        body {
-            background-image: url('background.jpg');
-            background-repeat: repeat;
-            background-attachment: fixed;
-            background-color: #111;
-            margin: 0;
-            padding: 20px 0;
-            /* Старый шрифт, без сглаживания */
-            font-family: "Times New Roman", Times, serif;
-            font-size: 14px;
-            -webkit-font-smoothing: none;
-        }
-        a { color: #800000; }
-        a:hover { color: #ff0000; }
-    </style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="generator" content="Блокнот (Notepad.exe)">
+<meta name="keywords" content="домашняя страница, личная страница, знакомства, гостевая книга, ICQ">
+<meta name="description" content="Личная страничка Василия. Обо мне, мои увлечения, мой компьютер, ссылки, гостевая книга.">
+<title>~*~ Домашняя страница Василия ~*~</title>
+<style type="text/css">
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    margin: 0;
+    padding: 0;
+  }
+  a { color: #ffff00; }
+  a:visited { color: #ff66ff; }
+  a:active { color: #00ffff; }
+  .blink { animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+  .comic { font-family: "Comic Sans MS", "Comic Sans", cursive; }
+  .counter {
+    background-color: #000000;
+    color: #00ff00;
+    border: 2px inset #999999;
+    padding: 2px 8px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+  hr { border: 0; border-top: 1px dashed #666666; }
+</style>
+<script type="text/javascript">
+  // защита от копирования (совет из журнала "Хакер" №4/2002)
+  document.oncontextmenu = function () { return false; };
+</script>
 </head>
 <body>
 
-    <center>
-    <!-- ГЛАВНАЯ ТАБЛИЦА САЙТА -->
-    <!-- Жесткая ширина, черный фон, серая рамка -->
-    <table width="900" border="1" cellspacing="0" cellpadding="4" bordercolor="#444444" bgcolor="#000000">
-        
-        <!-- ШАПКА -->
-        <tr>
-            <td colspan="3" bgcolor="#111111" align="center">
-                <font face="Courier New" size="6" color="#800000"><b>[HEADER_TITLE]</b></font>
-                <br>
-                <font face="Courier New" size="2" color="#666666">[SUBTITLE_PLACEHOLDER]</font>
-            </td>
-        </tr>
+<center>
 
-        <!-- ОСНОВНОЙ ЛЕЙАУТ: 3 КОЛОНКИ -->
-        <tr>
-            <!-- ЛЕВАЯ КОЛОНКА (НАВИГАЦИЯ) -->
-            <td width="150" valign="top" bgcolor="#0a0a0a">
-                
-                <!-- Блок счетчика -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#333333" bgcolor="#111111">
-                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[COUNTER_TITLE]</b></font></td></tr>
-                    <tr><td align="center" bgcolor="#000000">
-                        <font face="Courier New" size="3" color="#00ff00">[000000]</font>
-                    </td></tr>
-                </table>
-                <br>
-                
-                <!-- Блок навигации (стиль кнопок Win98) -->
-                <table width="100%" border="1" cellspacing="1" cellpadding="2" bordercolor="#555555" bgcolor="#222222">
-                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[NAV_TITLE]</b></font></td></tr>
-                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_1]</font></a></td></tr>
-                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_2]</font></a></td></tr>
-                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_3]</font></a></td></tr>
-                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_4]</font></a></td></tr>
-                </table>
-                <br>
+<!-- ===================== ШАПКА ===================== -->
+<table border="2" bordercolor="#6666cc" cellpadding="10" cellspacing="0" width="780" bgcolor="#000080">
+  <tr>
+    <td align="center">
+      <font class="comic" size="6" color="#ffff00">~*~ Домашняя страница Василия ~*~</font><br>
+      <font size="2" color="#c0c0c0">Личная страничка простого российского студента</font>
+    </td>
+  </tr>
+</table>
 
-                <!-- Статус -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#333333" bgcolor="#111111">
-                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[STATUS_TITLE]</b></font></td></tr>
-                    <tr><td align="center">
-                        <font face="Courier New" size="2" color="#ff4444">[STATUS_PLACEHOLDER]</font>
-                    </td></tr>
-                </table>
+<!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
+<table border="2" bordercolor="#6666cc" cellpadding="4" cellspacing="0" width="780" bgcolor="#333366">
+  <tr><td>
+    <marquee behavior="scroll" direction="left" scrollamount="3">
+      <font color="#ffff00" size="3">
+        &#9733; Добро пожаловать на мою страничку! &#9733; Не забудьте расписаться в гостевой книге! &#9733; Сайт лучше смотреть в Internet Explorer 5.0 при разрешении 800x600 &#9733; Сайт находится в стадии вечной разработки &#9733;
+      </font>
+    </marquee>
+  </td></tr>
+</table>
 
-            </td>
+<br>
 
-            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА (КОНТЕНТ) -->
-            <td width="500" valign="top" bgcolor="#050505">
-                
-                <!-- Плейсхолдер для баннера -->
-                <center>
-                    <table width="100%" border="1" cellspacing="0" cellpadding="20" bordercolor="#333333" bgcolor="#000000">
-                        <tr><td align="center">
-                            <font face="Courier New" size="2" color="#555555">[BANNER_IMAGE.JPG]</font>
-                        </td></tr>
-                    </table>
-                </center>
-                <br>
+<!-- ===================== "В РАЗРАБОТКЕ" ===================== -->
+<center>
+<table border="3" bordercolor="#ffff00" cellpadding="6" cellspacing="0" bgcolor="#000000">
+  <tr><td align="center">
+    <font class="blink" color="#ffff00" size="4"><b>&#9888; САЙТ В РАЗРАБОТКЕ &#9888;</b></font><br>
+    <font size="2" color="#ffffff">Приносим извинения за возможные неудобства</font>
+  </td></tr>
+</table>
+</center>
 
-                <!-- Блок с текстом 1 (Сплошная рамка) -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="5" bordercolor="#444444" bgcolor="#0a0a0a">
-                    <tr><td>
-                        <font face="Times New Roman" size="3" color="#cccccc">
-                        [LOREM_IPSUM_TEXT_PLACEHOLDER_1] <a href="#">[LINK]</a> [MORE_TEXT_HERE].
-                        </font>
-                    </td></tr>
-                </table>
-                <br>
+<br>
 
-                <!-- Блок с предупреждением (Пунктирная рамка) -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="5" bordercolor="#800000" style="border-style: dashed;" bgcolor="#110000">
-                    <tr><td>
-                        <font face="Courier New" size="2" color="#cc6666">
-                        [WARNING_TEXT_PLACEHOLDER] <span style="color:#ff0000; font-weight:bold;">[GLITCH_TEXT]</span>
-                        </font>
-                    </td></tr>
-                </table>
-                <br>
+<!-- ===================== ОСНОВНОЙ МАКЕТ ===================== -->
+<table border="0" cellpadding="8" cellspacing="8" width="780">
+  <tr valign="top">
 
-                <!-- Блок с текстом 2 (Заголовок + текст) -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="0" bordercolor="#444444">
-                    <tr>
-                        <td bgcolor="#222222" align="center" style="border-bottom: 1px solid #444;">
-                            <font face="Courier New" size="2" color="#9ab8c2"><b>[SECTION_TITLE_2]</b></font>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td bgcolor="#0a0a0a" style="padding: 5px;">
-                            <font face="Times New Roman" size="3" color="#cccccc">
-                            [PARAGRAPH_1_PLACEHOLDER]<br><br>
-                            [PARAGRAPH_2_PLACEHOLDER]
-                            </font>
-                        </td>
-                    </tr>
-                </table>
-                <br>
+    <!-- ===== ЛЕВАЯ КОЛОНКА: МЕНЮ ===== -->
+    <td width="170" bgcolor="#000066">
+      <font class="comic" size="4" color="#ffff00"><b>Меню</b></font>
+      <hr>
+      <font size="2">
+      <b>&raquo; <a href="#about">Обо мне</a></b><br>
+      <b>&raquo; <a href="#hobby">Мои увлечения</a></b><br>
+      <b>&raquo; <a href="#computer">Мой компьютер</a></b><br>
+      <b>&raquo; <a href="#friends">Мои друзья</a></b><br>
+      <b>&raquo; <a href="#photo">Фотогалерея</a></b><br>
+      <b>&raquo; <a href="#news">Новости сайта</a></b><br>
+      <b>&raquo; <a href="#guest">Гостевая книга</a></b><br>
+      <b>&raquo; <a href="#links">Полезные ссылки</a></b><br>
+      <b>&raquo; <a href="#write">Написать мне</a></b><br>
+      </font>
+      <hr>
+      <font size="1" color="#808080">
+      Сайт работает с 14 февраля 2002 года
+      </font>
+      <br><br>
+      <center>
+      <!-- Кнопка 88x31 -->
+      <table border="1" bordercolor="#ffffff" cellpadding="0" cellspacing="0" width="88" height="31" bgcolor="#000080">
+        <tr><td align="center" valign="middle">
+          <font size="1" color="#ffff00"><b>ВАСЯ</b></font><br>
+          <font size="1" color="#00ffff">.narod.ru</font>
+        </td></tr>
+      </table>
+      <font size="1" color="#808080">Моя кнопка<br>(поставь у себя!)</font>
+      </center>
+    </td>
 
-                <!-- Плейсхолдер для картинки контента -->
-                <center>
-                    <table width="100%" border="1" cellspacing="0" cellpadding="40" bordercolor="#333333" bgcolor="#000000">
-                        <tr><td align="center">
-                            <font face="Courier New" size="2" color="#555555">[CONTENT_IMAGE.JPG]</font>
-                        </td></tr>
-                    </table>
-                </center>
+    <!-- ===== ЦЕНТРАЛЬНАЯ КОЛОНКА ===== -->
+    <td bgcolor="#000033">
 
-            </td>
+      <a name="about"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Обо мне</b></font>
+      <hr>
+      <p>
+        Привет, дорогой посетитель! Меня зовут <b>Василий</b>, мне 19 лет, учусь на втором курсе
+        политехнического института на факультете <i>информационных технологий</i>.
+        Живу в городе <b>Нижний Новгород</b>.
+      </p>
+      <p>
+        Этот сайт я сделал сам, в <b>Блокноте</b>, без всяких там FrontPage и Dreamweaver.
+        Так что не судите строго, если что-то не так отображается в вашем браузере.
+        Пишите мне на мыло, если найдёте баг.
+      </p>
+      <p>
+        Увлекаюсь компьютерами, музыкой (в основном рок и немного транс), играю в футбол по выходным.
+        Свободное время провожу в интернете — в основном на форумах и в IRC.
+      </p>
 
-            <!-- ПРАВАЯ КОЛОНКА (ЧАТ, АПДЕЙТЫ) -->
-            <td width="200" valign="top" bgcolor="#0a0a0a">
-                
-                <!-- Чат -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" bgcolor="#111111">
-                    <tr>
-                        <td bgcolor="#222222" align="center">
-                            <font face="Courier New" size="1" color="#9ab8c2"><b>[CHAT_TITLE]</b></font>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <font face="Courier New" size="1" color="#888888">
-                            <span style="color:#9ab8c2;">[USER_1]</span>: [MSG_PLACEHOLDER_1]<br>
-                            <hr size="1" color="#333333">
-                            <span style="color:#9ab8c2;">[USER_2]</span>: [MSG_PLACEHOLDER_2]<br>
-                            <hr size="1" color="#333333">
-                            <span style="color:#9ab8c2;">[USER_3]</span>: [MSG_PLACEHOLDER_3]<br>
-                            <hr size="1" color="#333333">
-                            <span style="color:#9ab8c2;">[USER_4]</span>: [MSG_PLACEHOLDER_4]
-                            </font>
-                        </td>
-                    </tr>
-                </table>
-                <br>
+      <a name="hobby"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Мои увлечения</b></font>
+      <hr>
+      <ul>
+        <li><b>Компьютеры</b> — собираю, разбираю, настраиваю. Сейчас у меня дома три системных блока (не спрашивайте зачем).</li>
+        <li><b>Музыка</b> — слушаю <i>Metallica</i>, <i>Кино</i>, <i>Наутилус Помпилиус</i>, <i>Prodigy</i>. Могу сыграть на гитаре пару аккордов.</li>
+        <li><b>Игры</b> — зарубаюсь в <i>Counter-Strike 1.5</i>, <i>Quake III Arena</i>, <i>StarCraft</i>.</li>
+        <li><b>Книги</b> — Стругацкие, Толкин, Лукьяненко.</li>
+        <li><b>Футбол</b> — болею за <b>Спартак</b> (не пинайте сильно).</li>
+      </ul>
 
-                <!-- Апдейты -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" style="border-style: dotted;" bgcolor="#111111">
-                    <tr>
-                        <td bgcolor="#222222" align="center">
-                            <font face="Courier New" size="1" color="#9ab8c2"><b>[UPDATES_TITLE]</b></font>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <font face="Courier New" size="1" color="#888888">
-                            [DATE_1]: [UPDATE_PLACEHOLDER_1]<br><br>
-                            [DATE_2]: [UPDATE_PLACEHOLDER_2]<br><br>
-                            [DATE_3]: [UPDATE_PLACEHOLDER_3]
-                            </font>
-                        </td>
-                    </tr>
-                </table>
-                <br>
-                
-                <!-- Музыка -->
-                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" bgcolor="#111111">
-                    <tr>
-                        <td bgcolor="#222222" align="center">
-                            <font face="Courier New" size="1" color="#9ab8c2"><b>[MUSIC_TITLE]</b></font>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <font face="Courier New" size="1" color="#888888">
-                            ► [SONG_PLACEHOLDER_1]<br>
-                            ► [SONG_PLACEHOLDER_2]<br>
-                            ► [SONG_PLACEHOLDER_3]
-                            </font>
-                        </td>
-                    </tr>
-                </table>
+      <a name="computer"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Мой компьютер</b></font>
+      <hr>
+      <table border="1" bordercolor="#666666" cellpadding="4" cellspacing="0" bgcolor="#111111" width="100%">
+        <tr bgcolor="#333333"><td><b>Процессор</b></td><td>Intel Pentium III 800 MHz</td></tr>
+        <tr><td><b>Материнская плата</b></td><td>ASUS CUV4X</td></tr>
+        <tr bgcolor="#111111"><td><b>Память</b></td><td>256 MB SDRAM PC-133</td></tr>
+        <tr><td><b>Видеокарта</b></td><td>GeForce 2 MX 400, 64 MB</td></tr>
+        <tr bgcolor="#111111"><td><b>Винчестер</b></td><td>IBM 40 GB, 7200 rpm</td></tr>
+        <tr><td><b>Модем</b></td><td>ZyXEL Omni 56K (сижу на dial-up, скорость 4 КБ/с)</td></tr>
+        <tr bgcolor="#111111"><td><b>ОС</b></td><td>Windows 98 Second Edition + Red Hat Linux 7.2 (вторая система)</td></tr>
+      </table>
 
-            </td>
-        </tr>
+      <a name="friends"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Мои друзья</b></font>
+      <hr>
+      <p>Заходите на сайты моих друзей — там тоже интересно!</p>
+      <ul>
+        <li><a href="#">Домашняя страница Сергея</a> — всё о мотоциклах и рок-музыке</li>
+        <li><a href="#">Кулинарная книга Ольги</a> — рецепты на каждый день</li>
+        <li><a href="#">Сайт клуба "Чердак"</a> — страничка нашего сетевого клуба в НН</li>
+        <li><a href="#">Дневник кота Барсика</a> — очень смешной сайт, честно</li>
+      </ul>
 
-        <!-- ФУТЕР -->
-        <tr>
-            <td colspan="3" bgcolor="#111111" align="center">
-                <font face="Courier New" size="1" color="#555555">
-                    [FOOTER_TEXT_PLACEHOLDER] | [COPYRIGHT_200X]
-                </font>
-            </td>
-        </tr>
+      <a name="photo"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Фотогалерея</b></font>
+      <hr>
+      <center>
+      <table border="2" bordercolor="#999999" cellpadding="2" cellspacing="0" bgcolor="#222222">
+        <tr><td align="center" width="220" height="150">
+          <font size="2" color="#808080">
+          [ ФОТО ]<br><br>
+          Здесь будет моё фото.<br>
+          Фотик у меня забрал брат,<br>
+          так что скоро выложу!
+          </font>
+        </td></tr>
+      </table>
+      <font size="1" color="#808080">я на шашлыках, лето 2002</font>
+      </center>
 
-    </table>
-    </center>
+      <a name="news"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Новости сайта</b></font>
+      <hr>
+      <font size="2">
+        <b>21.04.2003</b> — Добавил раздел "Мой компьютер". Обновил фотогалерею (пока пусто, сорри).<br>
+        <b>14.03.2003</b> — Наконец-то сделал гостевую книгу! Пишите, буду рад.<br>
+        <b>02.02.2003</b> — Сайт переехал на narod.ru, старый хостинг прикрыли. Все ссылки обновил.<br>
+        <b>27.12.2002</b> — Добавил новогоднюю открытку и ёлочку в меню.<br>
+        <b>14.02.2002</b> — Сайт открыт! Ура! С этого дня ведём отсчёт.
+      </font>
 
+      <a name="links"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Полезные ссылки</b></font>
+      <hr>
+      <ul>
+        <li><a href="http://www.narod.ru/" target="_blank">Народ.Ру</a> — бесплатный хостинг, на котором живёт этот сайт</li>
+        <li><a href="http://www.anekdot.ru/" target="_blank">Анекдоты из России</a> — читаю каждый день</li>
+        <li><a href="http://www.kaspersky.ru/" target="_blank">Лаборатория Касперского</a> — антивирус, без него никуда</li>
+        <li><a href="http://www.ixbt.com/" target="_blank">iXBT</a> — железо, обзоры, тесты</li>
+        <li><a href="http://www.fido.ru/" target="_blank">Фидо</a> — интернеты до интернетов</li>
+      </ul>
+
+      <a name="write"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Написать мне</b></font>
+      <hr>
+      <p>
+        Пишите мне на е-мейл: <b><a href="mailto:vasya2000@mail.ru">vasya2000@mail.ru</a></b><br>
+        Аська: <b>123-456-789</b> (стучите, я всегда онлайн, если модем не занят)<br>
+        ICQ: <b>98765432</b> &#127804;
+      </p>
+      <p>
+        <font size="1" color="#808080">
+        (спам и рекламу — сразу в /dev/null, не тратьте своё и моё время)
+        </font>
+      </p>
+
+      <a name="guest"></a>
+      <font class="comic" size="5" color="#ffff00"><b>Гостевая книга</b></font>
+      <hr>
+      <p>Не забудьте оставить свой отзыв в гостевой книге! Мне важно ваше мнение.</p>
+      <center>
+      <table border="2" bordercolor="#999999" cellpadding="6" cellspacing="0" bgcolor="#111111">
+        <tr><td align="center">
+          <font size="2" color="#c0c0c0">Записей: <b>27</b> (с 14.02.2002)</font><br><br>
+          <a href="#"><b>[ Оставить запись ]</b></a> &nbsp; <a href="#"><b>[ Прочитать книгу ]</b></a>
+        </td></tr>
+      </table>
+      </center>
+
+    </td>
+
+    <!-- ===== ПРАВАЯ КОЛОНКА ===== -->
+    <td width="160" bgcolor="#000066">
+
+      <font class="comic" size="4" color="#ffff00"><b>Статистика</b></font>
+      <hr>
+      <font size="2">Вы посетитель номер:</font><br><br>
+      <center><span class="counter">000742</span></center>
+      <br>
+      <font size="1" color="#808080">(счётчик от "Спам" настроен криво, но всё равно работает)</font>
+
+      <br><br>
+      <font class="comic" size="4" color="#ffff00"><b>Сейчас на сайте</b></font>
+      <hr>
+      <font size="2">
+        Гостей: <b>1</b><br>
+        Хозяин: <b class="blink" style="color:#00ff00">online</b>
+      </font>
+
+      <br><br>
+      <font class="comic" size="4" color="#ffff00"><b>Награды</b></font>
+      <hr>
+      <center>
+      <table border="1" bordercolor="#ffffff" cellpadding="3" cellspacing="0" bgcolor="#800000" width="130">
+        <tr><td align="center">
+          <font size="1" color="#ffff00"><b>&#9733; САЙТ ДНЯ &#9733;</b></font><br>
+          <font size="1" color="#ffffff">каталог "Веб-Обзор"</font><br>
+          <font size="1" color="#00ff00">18.04.2003</font>
+        </td></tr>
+      </table>
+      <br>
+      <table border="1" bordercolor="#ffffff" cellpadding="3" cellspacing="0" bgcolor="#004080" width="130">
+        <tr><td align="center">
+          <font size="1" color="#ffff00"><b>ВЫБОР РЕДАКЦИИ</b></font><br>
+          <font size="1" color="#ffffff">Рейтинг@Mail.ru</font>
+        </td></tr>
+      </table>
+      </center>
+
+      <br>
+      <font class="comic" size="4" color="#ffff00"><b>Опрос</b></font>
+      <hr>
+      <font size="2">Как вам мой сайт?</font><br>
+      <font size="2">
+        <input type="radio" name="op" checked> Отличный<br>
+        <input type="radio" name="op"> Хороший<br>
+        <input type="radio" name="op"> Так себе<br>
+        <input type="radio" name="op"> Ужас<br>
+        <br>
+        <input type="button" value="Голосовать">
+      </font>
+
+      <br><br>
+      <font class="comic" size="4" color="#ffff00"><b>Веб-кольцо</b></font>
+      <hr>
+      <center>
+      <font size="2">
+        <a href="#">&laquo; Назад</a><br>
+        <a href="#">Случайный</a><br>
+        <a href="#">Вперёд &raquo;</a><br><br>
+        <font size="1" color="#808080">Российское<br>Веб-Кольцо<br>им. А. С. Пушкина</font>
+      </font>
+      </center>
+
+    </td>
+
+  </tr>
+</table>
+
+<br>
+
+<!-- ===================== ФУТЕР ===================== -->
+<table border="2" bordercolor="#6666cc" cellpadding="8" cellspacing="0" width="780" bgcolor="#000080">
+  <tr><td align="center">
+    <font size="2" color="#c0c0c0">
+      &copy; 2002&ndash;2003 Василий. Все права защищены, однако если вы скопируете что-то &mdash; я не обижусь.<br>
+      Сайт создан в программе <b>Блокнот</b> (Notepad.exe). Никакие WYSIWYG-редакторы не использовались.<br>
+      Оптимизировано под <b>Internet Explorer 5.0</b> и <b>Netscape Navigator 4.7</b>, разрешение <b>800&times;600</b>.<br>
+      <br>
+      <span class="blink" style="color:#ffff00">&#9733; Спасибо за визит! Заходите ещё! &#9733;</span>
+    </font>
+  </td></tr>
+</table>
+
+<br>
+
+<font size="1" color="#808080">
+  Хостинг: <a href="http://www.narod.ru/">narod.ru</a> &nbsp;|&nbsp;
+  Счётчик: <a href="#">SpyLOG</a> &nbsp;|&nbsp;
+  <a href="#">Вверх &uarr;</a>
+</font>
+
+<br><br>
+
+</center>
+
+<!-- Сделано в Блокноте 21.04.2003, ночь, чай закончился -->
 </body>
 </html>
