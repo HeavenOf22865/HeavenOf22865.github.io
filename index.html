@@ -5,187 +5,208 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[PAGE_TITLE]</title>
     <style>
-        /* ===== BASIC 2000s STYLE ===== */
+        /* ===== ОБЩИЕ СТИЛИ ===== */
         body {
-            /* Твой фон. Убедись, что файл лежит в той же папке, что и index.html */
-            background-image: url('background.jpg'); 
+            /* Фон повторяется плиткой, как на старых сайтах */
+            background-image: url('background.jpg');
+            background-repeat: repeat;
             background-attachment: fixed;
-            background-position: center;
-            background-size: cover;
-            background-color: #111; /* Запасной цвет, если картинка не загрузится */
+            background-color: #0a0a0a;
             
-            color: #b0b0b0;
-            font-family: 'Times New Roman', Times, serif;
+            color: #a0a0a0;
+            /* Старый системный шрифт */
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 13px;
             margin: 0;
-            padding: 20px;
-            line-height: 1.5;
+            padding: 20px 0;
         }
 
-        /* Полупрозрачная подложка, чтобы текст читался поверх картинки */
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-            background-color: rgba(15, 15, 20, 0.75); /* Прозрачный темный фон */
-            padding: 20px 30px;
-            border-left: 1px solid #445566;
-            border-right: 1px solid #445566;
-        }
-
-        /* ===== TYPOGRAPHY ===== */
-        h1 {
-            font-family: 'Courier New', Courier, monospace;
-            color: #9ab8c2; /* Пыльный голубой */
-            font-size: 2em;
-            text-align: center;
-            margin: 0;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #778899;
-            font-style: italic;
-            font-size: 0.9em;
-            margin-top: 5px;
-            margin-bottom: 25px;
-        }
-
+        /* Ссылки */
         a {
-            color: #c79292; /* Пыльный розовый */
+            color: #b05555;
             text-decoration: none;
         }
-
         a:hover {
-            color: #e0b0b0;
+            color: #ff6666;
             text-decoration: underline;
         }
 
-        /* ===== NAVIGATION ===== */
-        .nav {
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            width: 900px;
+            margin: 0 auto;
+            background-color: rgba(15, 15, 15, 0.95);
+            border: 2px solid #444;
+            padding: 10px;
+            box-shadow: 5px 5px 0px #000;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
             text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 14px;
-            margin-bottom: 30px;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
         }
 
-        .nav a {
+        .header h1 {
+            font-family: 'Courier New', Courier, monospace;
             color: #9ab8c2;
-            margin: 0 15px;
+            font-size: 32px;
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: lowercase;
+            text-shadow: 2px 2px 0px #000;
         }
 
-        /* ===== LAYOUT (Simple Float) ===== */
-        .sidebar {
-            float: left;
-            width: 180px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        .main-content {
-            margin-left: 210px; /* Отступ слева для сайдбара */
-            min-height: 400px;
-        }
-
-        /* Clearfix для контейнера */
-        .container::after {
-            content: "";
+        /* ===== СЕТКА (3 КОЛОНКИ) ===== */
+        .layout {
             display: table;
-            clear: both;
+            width: 100%;
         }
 
-        /* ===== SIDEBAR ===== */
-        .side-block {
-            margin-bottom: 20px;
+        .col-left, .col-mid, .col-right {
+            display: table-cell;
+            vertical-align: top;
         }
 
-        .side-title {
+        .col-left { width: 180px; padding-right: 10px; }
+        .col-right { width: 220px; padding-left: 10px; }
+        .col-mid { padding: 0 10px; border-left: 1px solid #333; border-right: 1px solid #333; }
+
+        /* ===== БЛОКИ (БОКСЫ) ===== */
+        .box {
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            margin-bottom: 10px;
+        }
+
+        .box-title {
+            background-color: #2a2a2a;
             color: #9ab8c2;
+            font-family: 'Courier New', Courier, monospace;
             font-weight: bold;
-            margin-bottom: 5px;
+            font-size: 12px;
+            text-align: center;
+            padding: 3px;
+            border-bottom: 1px solid #444;
             text-transform: uppercase;
         }
 
-        .counter {
-            color: #b0b0b0;
-            background: #000;
-            padding: 2px;
-            text-align: center;
-            letter-spacing: 2px;
-            border: 1px solid #334;
+        .box-content {
+            padding: 8px;
         }
 
-        .side-list {
+        /* ===== ЛЕВАЯ КОЛОНКА ===== */
+        .counter-box {
+            background-color: #000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 5px;
+            padding: 5px;
+            border: 1px inset #444;
+            margin: 5px;
+        }
+
+        .nav-links {
             list-style: none;
             padding: 0;
             margin: 0;
         }
 
-        .side-list li {
-            margin-bottom: 6px;
+        .nav-links li {
+            border-bottom: 1px solid #333;
         }
 
-        /* ===== MAIN CONTENT ===== */
-        .section {
-            margin-bottom: 30px;
+        .nav-links a {
+            display: block;
+            padding: 5px 10px;
+            color: #a0a0a0;
+            font-size: 12px;
         }
 
-        .section-title {
-            font-family: 'Courier New', Courier, monospace;
-            color: #9ab8c2;
-            font-weight: bold;
-            font-size: 16px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        p {
-            margin: 10px 0;
-            color: #ccc;
-        }
-
-        .highlight {
+        .nav-links a:hover {
+            background-color: #2a2a2a;
             color: #fff;
         }
 
-        .glitch {
-            color: #c79292;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9em;
+        /* ===== ЦЕНТРАЛЬНАЯ КОЛОНКА ===== */
+        .intro-text {
+            background-color: #111;
+            border: 1px solid #444;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            line-height: 1.4;
         }
 
-        .player {
-            background: #000;
-            color: #9ab8c2;
-            font-family: 'Courier New', Courier, monospace;
-            padding: 8px;
-            text-align: center;
-            margin-top: 15px;
+        .warning-box {
+            border: 1px dashed #800000;
+            background-color: #1a0000;
+            color: #cc6666;
+            padding: 10px;
+            margin-bottom: 10px;
             font-size: 12px;
-            border: 1px solid #334;
         }
 
-        /* ===== FOOTER ===== */
-        .footer {
-            text-align: center;
+        .glitch {
+            color: #ff4444;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* ===== ПРАВАЯ КОЛОНКА ===== */
+        .chat-box {
+            background-color: #111;
+            border: 1px solid #444;
+            padding: 5px;
             font-family: 'Courier New', Courier, monospace;
             font-size: 11px;
-            color: #556;
-            margin-top: 40px;
-            padding-top: 10px;
+            margin-bottom: 10px;
         }
-        
-        /* Адаптив для мобильных устройств */
-        @media (max-width: 600px) {
-            .sidebar {
-                float: none;
-                width: 100%;
-                margin-bottom: 30px;
-            }
-            .main-content {
-                margin-left: 0;
-            }
+
+        .chat-msg {
+            border-bottom: 1px dotted #333;
+            padding: 3px 0;
+        }
+
+        .chat-user {
+            color: #9ab8c2;
+            font-weight: bold;
+        }
+
+        .chat-time {
+            color: #555;
+            font-size: 9px;
+            float: right;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: #555;
+            margin-top: 15px;
+            border-top: 2px solid #333;
+            padding-top: 10px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* ===== ПЛЕЙСХОЛДЕРЫ ДЛЯ КАРТИНОК ===== */
+        .img-placeholder {
+            width: 100%;
+            height: 120px;
+            background-color: #000;
+            border: 1px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 10px;
+            text-align: center;
         }
     </style>
 </head>
@@ -193,70 +214,109 @@
 
     <div class="container">
         
-        <!-- HEADER -->
-        <h1>[HEADER_TITLE]</h1>
-        <div class="subtitle">[SUBTITLE_TEXT]</div>
-
-        <!-- NAV -->
-        <div class="nav">
-            <a href="#">[LINK_1]</a> | 
-            <a href="#">[LINK_2]</a> | 
-            <a href="#">[LINK_3]</a> | 
-            <a href="#">[LINK_4]</a>
+        <!-- ШАПКА -->
+        <div class="header">
+            <h1>[header_title]</h1>
         </div>
 
-        <!-- MAIN LAYOUT -->
-        <div class="sidebar">
-            <div class="side-block">
-                <div class="side-title">[SIDEBAR_TITLE_1]</div>
-                <div class="counter">[00000]</div>
-            </div>
-
-            <div class="side-block">
-                <div class="side-title">[SIDEBAR_TITLE_2]</div>
-                <ul class="side-list">
-                    <li><a href="#">» [NAV_ITEM_1]</a></li>
-                    <li><a href="#">» [NAV_ITEM_2]</a></li>
-                    <li><a href="#">» [NAV_ITEM_3]</a></li>
-                    <li><a href="#">» [NAV_ITEM_4]</a></li>
-                    <li><a href="#">» [NAV_ITEM_5]</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="main-content">
+        <!-- ОСНОВНАЯ СЕТКА -->
+        <div class="layout">
             
-            <div class="section">
-                <div class="section-title">[SECTION_TITLE_1]</div>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_1]</p>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_2] <span class="glitch">[GLITCH_TEXT]</span></p>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_3] <span class="highlight">[HIGHLIGHT_TEXT]</span></p>
-            </div>
+            <!-- ЛЕВАЯ КОЛОНКА -->
+            <div class="col-left">
+                <div class="box">
+                    <div class="box-title">[visitor_count_title]</div>
+                    <div class="counter-box">[000000]</div>
+                </div>
 
-            <div class="section">
-                <div class="section-title">[SECTION_TITLE_2]</div>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_4]</p>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_5]</p>
-                <p><span class="glitch">[ANOTHER_GLITCH_TEXT]</span></p>
-            </div>
+                <div class="box">
+                    <div class="box-title">[nav_title]</div>
+                    <ul class="nav-links">
+                        <li><a href="#">[nav_item_1]</a></li>
+                        <li><a href="#">[nav_item_2]</a></li>
+                        <li><a href="#">[nav_item_3]</a></li>
+                        <li><a href="#">[nav_item_4]</a></li>
+                        <li><a href="#">[nav_item_5]</a></li>
+                    </ul>
+                </div>
 
-            <div class="section">
-                <div class="section-title">[SECTION_TITLE_3]</div>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_6]</p>
-                <p>[PLACEHOLDER_TEXT_PARAGRAPH_7]</p>
-                
-                <div class="player">
-                    [MUSIC_PLAYER_PLACEHOLDER]
+                <div class="box">
+                    <div class="box-title">[status_title]</div>
+                    <div class="box-content" style="text-align:center; color: #ff4444; font-family: 'Courier New'; font-size: 12px;">
+                        [STATUS_PLACEHOLDER]
+                    </div>
                 </div>
             </div>
 
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
+            <div class="col-mid">
+                
+                <div class="img-placeholder">
+                    [banner_image.jpg]
+                </div>
+
+                <div class="intro-text">
+                    <p>[INTRO_TEXT_PLACEHOLDER] <a href="#">[LINK_PLACEHOLDER]</a> [MORE_TEXT]</p>
+                </div>
+
+                <div class="warning-box">
+                    [WARNING_TEXT_PLACEHOLDER] <span class="glitch">[GLITCH_TEXT]</span>
+                </div>
+
+                <div class="box">
+                    <div class="box-title">[section_title]</div>
+                    <div class="box-content">
+                        <p>[PLACEHOLDER_TEXT_PARAGRAPH_1]</p>
+                        <p>[PLACEHOLDER_TEXT_PARAGRAPH_2]</p>
+                    </div>
+                </div>
+
+                <div class="img-placeholder" style="height: 200px;">
+                    [content_image.jpg]
+                </div>
+
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <div class="col-right">
+                
+                <div class="box">
+                    <div class="box-title">[chat_title]</div>
+                    <div class="chat-box">
+                        <div class="chat-msg"><span class="chat-user">[user_1]</span>: [msg_1] <span class="chat-time">[time_1]</span></div>
+                        <div class="chat-msg"><span class="chat-user">[user_2]</span>: [msg_2] <span class="chat-time">[time_2]</span></div>
+                        <div class="chat-msg"><span class="chat-user">[user_3]</span>: [msg_3] <span class="chat-time">[time_3]</span></div>
+                        <div class="chat-msg"><span class="chat-user">[user_4]</span>: [msg_4] <span class="chat-time">[time_4]</span></div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-title">[updates_title]</div>
+                    <div class="box-content" style="font-size: 11px; font-family: 'Courier New'; color: #888;">
+                        <p>[date_1]: [update_1]</p>
+                        <p>[date_2]: [update_2]</p>
+                        <p>[date_3]: [update_3]</p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-title">[music_title]</div>
+                    <div class="box-content" style="font-size: 11px; font-family: 'Courier New'; color: #888;">
+                        <p>► [song_1]</p>
+                        <p>► [song_2]</p>
+                        <p>► [song_3]</p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- FOOTER -->
+        <!-- ФУТЕР -->
         <div class="footer">
-            [FOOTER_TEXT]
+            [FOOTER_TEXT_PLACEHOLDER]
         </div>
-        
+
     </div>
 
 </body>
