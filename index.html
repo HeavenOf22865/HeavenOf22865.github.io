@@ -60,18 +60,17 @@
     padding: 0;
   }
 
-  /* Блок с аватаром */
+  /* Блок с аватаром (высота подстраивается под картинку) */
   .sidebar-top {
-    height: 180px; /* Выровнено с баннером */
+    height: auto; /* Убрали жесткую высоту */
     border-bottom: 2px solid #4a1414;
-    overflow: hidden;
-    background-color: #120c0c; /* На случай, если картинка не прогрузится */
+    background-color: #120c0c; 
+    line-height: 0; /* Убирает лишний отступ под картинкой */
   }
 
   .sidebar-top img {
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Заполняет блок без искажений */
+    height: auto; /* Пропорциональное масштабирование */
     display: block;
   }
 
@@ -126,20 +125,18 @@
     padding: 0;
   }
 
-  /* Блок с баннером */
+  /* Блок с баннером (растягивается под высоту аватарки) */
   .main-banner {
     width: 100%;
-    height: 180px; /* Выровнено с аватаром */
+    height: 100%; /* Занимает всю доступную высоту ячейки */
+    min-height: 200px; /* Запасной вариант, если аватарка маленькая */
     border-bottom: 2px solid #4a1414;
-    overflow: hidden;
-    background-color: #1a1f1a; /* На случай, если картинка не прогрузится */
-  }
-
-  .main-banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    background-color: #1a1f1a;
+    /* Используем background вместо img, чтобы картинка красиво заполняла любое пространство */
+    background-image: url('banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   /* Контентные блоки */
@@ -243,15 +240,13 @@
       <td class="main-content">
         
         <!-- Баннер -->
-        <div class="main-banner">
-          <img src="banner.jpg" alt="Banner">
-        </div>
+        <div class="main-banner"></div>
 
         <div class="box">
           <div class="box-title">about me</div>
           <div class="box-content" id="about">
-            <p>Welcome to my corner of the internet. Name's December, aka hvnstillthere.</p>
-            <p>Birth date: 10/06/20XX. Pronouns: I/Me/Myself.</p>
+            <p>Welcome to my corner of the internet. Name: December (aka hvnstillthere).</p>
+            <p>Date of birth: 10/06/20XX. Pronouns: I/me/myself.</p>
             <p>This page is a work in progress. I will be updating it with more information about myself.</p>
           </div>
         </div>
@@ -259,12 +254,12 @@
         <div class="box">
           <div class="box-title">interests</div>
           <div class="box-content" id="interests">
-            <p>Recreational programming (also I'm an upcoming gamedev), music (currently just messing around in fl studio, planning to learn guitar).</p>
-            <p>I kinda enjoy all types of music, but favourite genres are indie, rock (nirvana!) and tf is Will Wood's music genre is.</p>
+            <p>Recreational programming (also an aspiring game dev), music (currently just messing around in FL Studio, planning to learn guitar).</p>
+            <p>I enjoy all types of music, but my favourite genres are indie, rock (Nirvana!), and whatever the hell Will Wood's music genre is.</p>
             <p>Favourite game: Deltarune. Games I like: FNAF, TBOI, Elden Ring, DOS2, PoE2, Balatro, Terraria, Half-Life, Portal.</p>
             <p>Shows I like: Rick and Morty, Hazbin Hotel, Helluva Boss, The Chosen, Gravity Falls.</p>
             <hr>
-            <p>of note: currently playing devil may cry 3 (hd collection).</p>
+            <p>Of note: currently playing Devil May Cry 3 (HD Collection).</p>
           </div>
         </div>
 
