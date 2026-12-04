@@ -1,438 +1,204 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>* (It's her.)</title>
-    <style>
-        body {
-            background-image: linear-gradient(rgba(5, 2, 2, 0.8), rgba(5, 2, 2, 0.8)), url('forest.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-color: #050202;
-            color: #d1b3b3;
-            font-family: "Courier New", Courier, monospace;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
-            position: relative;
-            user-select: none;
-        }
-
-        .terminal-window, .image-window {
-            background-color: #1a1515;
-            border: 2px solid #312121;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-            border-radius: 2px;
-            position: absolute;
-        }
-
-        .terminal-window {
-            width: 100%;
-            max-width: 640px;
-            z-index: 10;
-        }
-
-        .image-window {
-            width: 480px;
-            z-index: 20;
-            display: none;
-        }
-
-        .terminal-header {
-            background-color: #702525;
-            color: #ffffff;
-            padding: 4px 10px;
-            font-size: 13px;
-            font-weight: bold;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: move;
-            user-select: none;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .header-icon {
-            border: 1px solid #ffffff;
-            padding: 0 4px;
-            font-size: 11px;
-            background: #1a1515;
-            color: #702525;
-        }
-
-        .header-buttons span {
-            border: 1px solid #ffffff;
-            padding: 0px 4px;
-            margin-left: 2px;
-            font-size: 11px;
-            background: #1a1515;
-            cursor: pointer;
-            display: inline-block;
-            color: #ffffff;
-        }
-
-        .terminal-content {
-            padding: 24px;
-            min-height: 280px;
-            line-height: 1.6;
-            font-size: 15px;
-        }
-
-        .prompt {
-            color: #8c96ac;
-            margin: 0 0 16px 0;
-        }
-
-        .links {
-            margin-top: 32px;
-        }
-
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-            margin: 16px 0;
-        }
-
-        li {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-        }
-
-        a {
-            color: #ff6666;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            position: relative;
-            padding-left: 24px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        a::before {
-            content: "*";
-            position: absolute;
-            left: 0;
-            color: #ff6666;
-            width: 16px;
-            text-align: center;
-            font-size: 15px;
-            line-height: 1;
-        }
-
-        a.active {
-            color: #ffff33;
-        }
-
-        a.active::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            background-image: url('THE SOUL.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
-        .image-container {
-            position: relative;
-            width: 100%;
-            height: 340px;
-            background: #000000;
-            overflow: hidden;
-        }
-
-        .crt-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #vignette {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 5;
-            opacity: 0;
-            background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(60, 0, 0, 0.3) 75%, rgba(20, 0, 0, 0.7) 100%);
-            transition: opacity 1.5s ease;
-        }
-
-        body.memory-mode #vignette {
-            opacity: 1;
-            animation: deltarune-breathe 6s infinite alternate ease-in-out;
-        }
-
-        @keyframes deltarune-breathe {
-            0% { filter: brightness(1); }
-            100% { filter: brightness(1.1); }
-        }
-
-        .reveal-stage {
-            position: fixed;
-            inset: 0;
-            z-index: 8;
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
-
-        body.memory-mode .reveal-stage {
-            display: flex;
-        }
-
-        body.memory-mode .terminal-window {
-            display: none;
-        }
-
-        body.revealed .reveal-stage {
-            display: none;
-        }
-
-        .reveal-stage .links {
-            margin-top: 0;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESS_ARCHIVE // 1225.exe</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- CRT monitor scanlines -->
+    <div class="crt-overlay"></div>
+    <div class="noise-bg"></div>
 
-<div id="vignette"></div>
+    <!-- Background Weirdcore whispers -->
+    <div class="bg-whispers">
+        <span>can you hear me?</span>
+        <span>1225</span>
+        <span>do not stand by my grave and cry</span>
+        <span>i am not there. i did not die.</span>
+        <span>FIND_HER.MP3</span>
+        <span>it's so dark in here...</span>
+    </div>
 
-<div class="terminal-window" id="termWindow">
-    <div class="terminal-header drag-handle">
-        <div class="header-left">
-            <div class="header-icon">A</div>
-            <span>~</span>
+    <!-- Desktop Icons -->
+    <main class="desktop">
+        <div class="desktop-icons">
+            <div class="icon" onclick="openWindow('win-profile')">
+                <div class="icon-img">🦌</div>
+                <span>dess_info.txt</span>
+            </div>
+            <div class="icon" onclick="openWindow('win-music')">
+                <div class="icon-img">🎸</div>
+                <span>find_her.mp3</span>
+            </div>
+            <div class="icon" onclick="openWindow('win-memories')">
+                <div class="icon-img">📁</div>
+                <span>Memories</span>
+            </div>
+            <div class="icon" onclick="openWindow('win-guestbook')">
+                <div class="icon-img">📝</div>
+                <span>Guestbook_04</span>
+            </div>
+            <div class="icon glitch-icon" onclick="triggerGlitch()">
+                <div class="icon-img">👁️</div>
+                <span>SHELTER_1225</span>
+            </div>
+        </div>
+
+        <!-- WINDOW 1: Profile (Main) -->
+        <div class="win2k-window" id="win-profile" style="top: 40px; left: 120px; width: 420px;">
+            <div class="title-bar" onmousedown="dragStart(event, 'win-profile')">
+                <div class="title-bar-text">📄 dess_info.txt - Notepad</div>
+                <div class="title-bar-controls">
+                    <button onclick="closeWindow('win-profile')">X</button>
+                </div>
+            </div>
+            <div class="menu-bar">
+                <span>File</span> <span>Edit</span> <span>Search</span> <span>Help</span>
+            </div>
+            <div class="window-body">
+                <div class="profile-header">
+                    <div class="avatar-box">
+                        <!-- Replace src with your art -->
+                        <img src="https://placehold.co" alt="Dess Avatar" id="avatar-img">
+                        <div class="status-badge">STATUS: MISSING</div>
+                    </div>
+                    <div class="profile-stats">
+                        <p><b>Name:</b> December "Dess" Holiday</p>
+                        <p><b>Location:</b> Hometown / [NO DATA]</p>
+                        <p><b>Inventory:</b> Red guitar, aluminum bat, Azzy's jacket</p>
+                        <p><b>Listening to:</b> My Chemical Romance, garage rock</p>
+                    </div>
+                </div>
+                <hr class="win-hr">
+                <div class="notepad-text">
+                    <p>> Last login: <b>12/25/200X [00:00:00]</b></p>
+                    <p>hey. if u found this page, i guess the old geocities mirror hasn't died yet.</p>
+                    <p>azzy, kris and i were jamming in the garage again. mom's still mad about my grades, and noelle is scared of her own shadow...</p>
+                    <p class="corrupted-text" data-text="THEY WENT TO THE BUNKER IN THE WOODS. I HAVE TO WATCH OUT FOR HER.">THEY WENT TO THE BUNKER IN THE WOODS. I HAVE TO WATCH OUT FOR HER.</p>
+                </div>
+            </div>
+            <div class="status-bar">
+                <span>Ln 1, Col 1225</span>
+                <span>ASCII</span>
+            </div>
+        </div>
+
+        <!-- WINDOW 2: Win2000 CD Player -->
+        <div class="win2k-window" id="win-music" style="top: 110px; left: 570px; width: 320px;">
+            <div class="title-bar" onmousedown="dragStart(event, 'win-music')">
+                <div class="title-bar-text">💿 CD Player - Lost_Girl.wav</div>
+                <div class="title-bar-controls">
+                    <button onclick="closeWindow('win-music')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="cd-player-display">
+                    <div class="cd-led" id="track-time">[01] 02:25 - FIND_HER.MP3</div>
+                    <div class="cd-sub">Artist: Dess_Band_Demo</div>
+                </div>
+                <div class="cd-controls">
+                    <button onclick="togglePlay()" id="play-btn">▶ Play</button>
+                    <button onclick="stopTrack()">■ Stop</button>
+                    <button onclick="nextTrack()">⏭ Next</button>
+                </div>
+                <div class="lyrics-box" id="lyrics-box">
+                    ♪ <i>When you have a bat...</i><br>
+                    ♪ <i>...everything looks like a ball.</i><br>
+                    <span class="faded-memory">(Smell of cinnamon on an old sweater. Tears wiped away with a sleeve.)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WINDOW 3: Lost Memories -->
+        <div class="win2k-window" id="win-memories" style="top: 320px; left: 160px; width: 390px;">
+            <div class="title-bar" onmousedown="dragStart(event, 'win-memories')">
+                <div class="title-bar-text">📂 C:\ARCHIVE\LOST_MEMORIES\</div>
+                <div class="title-bar-controls">
+                    <button onclick="closeWindow('win-memories')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p class="sys-warn">⚠ Warning: Some disk sectors are corrupted.</p>
+                <div class="memory-grid">
+                    <div class="memory-card" onclick="showMemory(0)">
+                        <div class="mem-thumb">🎸</div>
+                        <span>guitar_tab.jpg</span>
+                    </div>
+                    <div class="memory-card" onclick="showMemory(1)">
+                        <div class="mem-thumb">❄️</div>
+                        <span>december_bee.dat</span>
+                    </div>
+                    <div class="memory-card" onclick="showMemory(2)">
+                        <div class="mem-thumb">🌲</div>
+                        <span>bunker_door.err</span>
+                    </div>
+                </div>
+                <div class="memory-viewer" id="memory-viewer">
+                    Select a file to recover memory fragment...
+                </div>
+            </div>
+        </div>
+
+        <!-- WINDOW 4: Abandoned Guestbook -->
+        <div class="win2k-window" id="win-guestbook" style="top: 310px; left: 580px; width: 330px; display: none;">
+            <div class="title-bar" onmousedown="dragStart(event, 'win-guestbook')">
+                <div class="title-bar-text">🌐 Guestbook_200X.htm</div>
+                <div class="title-bar-controls">
+                    <button onclick="closeWindow('win-guestbook')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="guestbook-entries" id="gb-entries">
+                    <div class="gb-post">
+                        <b>Asriel_D:</b> u left ur guitar pick in my room again, swing by tomorrow?
+                    </div>
+                    <div class="gb-post">
+                        <b>Noelle_H:</b> Dess, where are you? Mom is asking... please reply.
+                    </div>
+                    <div class="gb-post corrupted-post">
+                        <b>???:</b> <span class="blur-text">it's here. in the dark.</span>
+                    </div>
+                </div>
+                <div class="gb-form">
+                    <input type="text" id="gb-input" placeholder="Leave a trace in the void...">
+                    <button onclick="addGuestbookPost()">Sign</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Windows 2000 Taskbar -->
+    <footer class="taskbar">
+        <button class="start-btn" onclick="toggleStartMenu()">
+            <span class="win-logo">❖</span> <b>Start</b>
+        </button>
+        <div class="taskbar-divider"></div>
+        <div class="taskbar-items">
+            <button class="task-tab" onclick="openWindow('win-profile')">📄 dess_info.txt</button>
+            <button class="task-tab" onclick="openWindow('win-music')">💿 CD Player</button>
+            <button class="task-tab" onclick="openWindow('win-memories')">📂 Memories</button>
+        </div>
+        <div class="system-tray">
+            <span title="Disconnected">🔌</span>
+            <span id="clock">12:25</span>
+        </div>
+    </footer>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="start-menu">
+        <div class="start-sidebar"><span>WINDOWS <b>2000</b></span></div>
+        <div class="start-list">
+            <div onclick="openWindow('win-profile')">📄 Profile.txt</div>
+            <div onclick="openWindow('win-music')">💿 Player (Lost Girl)</div>
+            <div onclick="openWindow('win-memories')">📂 Memory Archive</div>
+            <div onclick="openWindow('win-guestbook')">📝 Guestbook</div>
+            <hr>
+            <div onclick="triggerGlitch()" style="color: #8b0000;">⚠️ DO NOT OPEN</div>
         </div>
     </div>
-    
-    <div class="terminal-content">
-        <p class="prompt">dess1225@dess1225 ~> * I can hear that f*#%ing scratching again...</p>
-        <p class="prompt">dess1225@dess1225 ~> * If anyone is here, show yourselves!</p>
 
-        <div class="links">
-            <ul>
-                <li><a href="#" id="revealLink">Ask the strange voice to reveal itself.</a></li>
-                <li><a href="https://github.com" id="unconnectLink">Unconnect</a></li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div class="reveal-stage" id="revealStage">
-    <div class="links">
-        <ul>
-            <li><a href="#" id="revealBtn" class="active">REVEAL MEMORY</a></li>
-            <li><a href="#" id="discardBtn">Discard.</a></li>
-        </ul>
-    </div>
-</div>
-
-<div class="image-window" id="imgWindow">
-    <div class="terminal-header drag-handle">
-        <div class="header-left">
-            <div class="header-icon">I</div>
-            <span>*...I don’t remember who took the picture.</span>
-        </div>
-        <div class="header-buttons">
-            <span id="closeImgBtn">X</span>
-        </div>
-    </div>
-    <div class="image-container">
-        <img src="vhs3.png" alt="lost signal" class="crt-image">
-    </div>
-</div>
-
-<audio id="bgm" src="mus_lost_memory.mp3" loop preload="auto"></audio>
-<audio id="sfxSelect" src="select.mp3" preload="auto"></audio>
-
-<script>
-    const term = document.getElementById('termWindow');
-    const imgWin = document.getElementById('imgWindow');
-    const revealLink = document.getElementById('revealLink');
-    const unconnectLink = document.getElementById('unconnectLink');
-    const closeImgBtn = document.getElementById('closeImgBtn');
-    const revealBtn = document.getElementById('revealBtn');
-    const discardBtn = document.getElementById('discardBtn');
-    const bgm = document.getElementById('bgm');
-    const sfxSelect = document.getElementById('sfxSelect');
-    
-    const mainMenuLinks = [revealLink, unconnectLink];
-    const stageMenuLinks = [revealBtn, discardBtn];
-    let activeMenu = mainMenuLinks;
-    let currentIndex = 0;
-
-    term.style.left = 'calc(50% - 320px)';
-    term.style.top = 'calc(50% - 180px)';
-    imgWin.style.left = 'calc(50% - 230px)';
-    imgWin.style.top = 'calc(50% - 170px)';
-
-    function playSelectSound() {
-        sfxSelect.currentTime = 0;
-        sfxSelect.volume = 0.5;
-        sfxSelect.play().catch(() => {});
-    }
-
-    function updateMenuSelection() {
-        mainMenuLinks.forEach((link, index) => {
-            if (activeMenu === mainMenuLinks && index === currentIndex) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
-        });
-        stageMenuLinks.forEach((link, index) => {
-            if (activeMenu === stageMenuLinks && index === currentIndex) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
-        });
-    }
-
-    mainMenuLinks.forEach((link, index) => {
-        link.addEventListener('mouseenter', () => {
-            if (activeMenu !== mainMenuLinks) return;
-            currentIndex = index;
-            updateMenuSelection();
-        });
-    });
-
-    stageMenuLinks.forEach((link, index) => {
-        link.addEventListener('mouseenter', () => {
-            if (activeMenu !== stageMenuLinks) return;
-            currentIndex = index;
-            updateMenuSelection();
-        });
-    });
-
-    window.addEventListener('keydown', (e) => {
-        if (document.body.classList.contains('revealed')) {
-            if (e.key === 'Escape') {
-                closeImage();
-            }
-            return;
-        }
-
-        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-            e.preventDefault();
-            currentIndex = (currentIndex - 1 + activeMenu.length) % activeMenu.length;
-            updateMenuSelection();
-        } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-            e.preventDefault();
-            currentIndex = (currentIndex + 1) % activeMenu.length;
-            updateMenuSelection();
-        } else if (e.key === 'Enter' || e.key === 'z' || e.key === 'Z') {
-            e.preventDefault();
-            activeMenu[currentIndex].click();
-        }
-    });
-
-    updateMenuSelection();
-
-    revealLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        playSelectSound();
-        document.body.classList.add('memory-mode');
-        activeMenu = stageMenuLinks;
-        currentIndex = 0;
-        updateMenuSelection();
-    });
-
-    unconnectLink.addEventListener('click', playSelectSound);
-
-    revealBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        playSelectSound();
-        document.body.classList.add('revealed');
-        imgWin.style.display = 'block';
-        imgWin.style.zIndex = highestZIndex() + 1;
-
-        bgm.volume = 0.6;
-        bgm.currentTime = 0;
-        bgm.play().catch(error => console.log("Audio play failed:", error));
-    });
-
-    function stopMusic() {
-        bgm.pause();
-        bgm.currentTime = 0;
-    }
-
-    discardBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        playSelectSound();
-        stopMusic();
-        document.body.classList.remove('memory-mode');
-        document.body.classList.remove('revealed');
-        imgWin.style.display = 'none';
-        activeMenu = mainMenuLinks;
-        currentIndex = 0;
-        updateMenuSelection();
-    });
-
-    function closeImage() {
-        playSelectSound();
-        stopMusic();
-        imgWin.style.display = 'none';
-        document.body.classList.remove('revealed');
-        activeMenu = stageMenuLinks;
-        currentIndex = 0;
-        updateMenuSelection();
-    }
-
-    closeImgBtn.addEventListener('click', closeImage);
-
-    function highestZIndex() {
-        return Math.max(
-            ...Array.from(document.querySelectorAll('.terminal-window, .image-window'))
-                .map(el => parseFloat(window.getComputedStyle(el).zIndex) || 0),
-            10
-        );
-    }
-
-    function makeDraggable(windowEl) {
-        const handle = windowEl.querySelector('.drag-handle');
-        let offsetX = 0, offsetY = 0, isDragging = false;
-
-        windowEl.addEventListener('mousedown', () => {
-            windowEl.style.zIndex = highestZIndex() + 1;
-        });
-
-        handle.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            offsetX = e.clientX - windowEl.getBoundingClientRect().left;
-            offsetY = e.clientY - windowEl.getBoundingClientRect().top;
-        });
-
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            windowEl.style.left = (e.clientX - offsetX) + 'px';
-            windowEl.style.top = (e.clientY - offsetY) + 'px';
-        });
-
-        document.addEventListener('mouseup', () => {
-            isDragging = false;
-        });
-    }
-
-    makeDraggable(term);
-    makeDraggable(imgWin);
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
