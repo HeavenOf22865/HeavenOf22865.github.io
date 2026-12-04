@@ -4,58 +4,60 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>My Personal Page</title>
 <style type="text/css">
-  /* Базовые стили (Webcore, старый сайт) */
+  /* Базовые стили */
   body {
     background-image: url('background.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
-    background-color: #050505;
+    background-color: #000000;
     font-family: Tahoma, Verdana, Arial, sans-serif;
     font-size: 12px;
-    color: #b0a8a8; /* Блекло-серый с розоватым оттенком */
+    color: #a89b9b;
     margin: 0;
-    padding: 30px 10px;
+    padding: 20px 10px;
     text-align: center;
   }
 
-  /* Ссылки в цветах Десс */
+  /* Убираем желтую/синюю рамку фокуса */
+  a, a:focus, a:active, input, button {
+    outline: none;
+  }
+
+  /* Ссылки */
   a {
-    color: #9e3636; /* Ржаво-красный */
+    color: #9e3636;
     text-decoration: underline;
   }
   
   a:hover {
-    color: #d65c5c; /* Ярче при наведении */
-    text-decoration: none;
+    color: #d65c5c;
     background-color: #2a1010;
   }
 
-  /* Главный контейнер (виден background2.jpg) */
+  /* Главный контейнер */
   #container {
     width: 850px;
     margin: 0 auto;
     text-align: left;
     background-image: url('background2.jpg');
     background-repeat: repeat;
-    border: 2px solid #1a0f0f;
-    box-shadow: 0 0 20px rgba(0,0,0,0.9);
+    border: 2px solid #4a1414; /* Темно-бордовая рамка */
   }
 
   /* Шапка */
   #header {
-    padding: 20px;
+    padding: 15px;
     text-align: center;
-    border-bottom: 1px dashed #3d1a1a;
-    background-color: rgba(10, 6, 6, 0.9); /* Темная полупрозрачная */
+    border-bottom: 2px solid #4a1414;
+    background-color: #140a0a; /* Глухой темный фон */
   }
 
   #header h1 {
     font-family: "Times New Roman", Times, serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: bold;
     margin: 0 0 5px 0;
-    letter-spacing: 2px;
     color: #d9cfcf;
   }
 
@@ -63,7 +65,6 @@
     margin: 0;
     font-size: 11px;
     color: #7a6666;
-    font-family: "Courier New", Courier, monospace;
   }
 
   /* Табличная верстка */
@@ -74,10 +75,10 @@
 
   /* Левая колонка */
   td.sidebar {
-    width: 190px;
+    width: 180px;
     vertical-align: top;
     padding: 10px;
-    border-right: 1px dashed #3d1a1a;
+    border-right: 2px solid #4a1414; /* Сплошная линия */
   }
 
   /* Центральная колонка */
@@ -86,28 +87,27 @@
     padding: 15px;
   }
 
-  /* Блоки-коробочки (темные, с текстурой фона) */
+  /* Блоки-коробочки */
   .box {
-    border: 1px dashed #522424; /* Темно-бордовая пунктирная рамка */
-    background-color: rgba(15, 10, 10, 0.9); /* Почти черный с прозрачностью */
+    border: 2px solid #4a1414; /* Сплошная рамка */
+    background-color: #140a0a; /* Глухой цвет, без прозрачности */
     margin-bottom: 15px;
   }
 
   .box-title {
-    background-color: #3b1c1c; /* Глубокий бордовый */
-    border-bottom: 1px dashed #522424;
-    color: #c29b9b;
+    background-color: #4a1414;
+    border-bottom: 2px solid #4a1414;
+    color: #d9cfcf;
     font-weight: bold;
-    padding: 5px 10px;
+    padding: 4px 8px;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 1px;
   }
 
   .box-content {
-    padding: 12px;
+    padding: 10px;
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: #a89b9b;
   }
 
@@ -119,7 +119,7 @@
   }
 
   ul.nav-list li {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   ul.nav-list li a {
@@ -131,7 +131,7 @@
 
   ul.nav-list li a:before {
     content: "» ";
-    color: #3b615e; /* Болотно-бирюзовый акцент (как на артах) */
+    color: #3b615e;
   }
 
   ul.nav-list li a:hover {
@@ -144,7 +144,7 @@
     font-family: "Times New Roman", Times, serif;
     font-size: 18px;
     margin: 0 0 10px 0;
-    border-bottom: 1px solid #3b1c1c;
+    border-bottom: 1px solid #4a1414;
     padding-bottom: 3px;
     color: #b35c5c;
   }
@@ -166,13 +166,12 @@
     color: #c9baba;
   }
 
-  /* Мелкие системные приколы (weirdcore) */
+  /* Мелкий системный текст */
   .glitch {
     font-family: "Courier New", Courier, monospace;
     font-size: 10px;
     color: #3b615e;
-    letter-spacing: -1px;
-    margin-top: 10px;
+    margin-top: 5px;
     display: block;
   }
 
@@ -181,10 +180,9 @@
     text-align: center;
     padding: 15px;
     font-size: 11px;
-    border-top: 1px dashed #3d1a1a;
-    background-color: rgba(10, 6, 6, 0.9);
-    color: #6b5555;
-    font-family: "Courier New", Courier, monospace;
+    border-top: 2px solid #4a1414;
+    background-color: #140a0a;
+    color: #7a6666;
   }
 </style>
 </head>
@@ -194,7 +192,7 @@
   
   <div id="header">
     <h1>[ YOUR NAME / PLACEHOLDER ]</h1>
-    <p>// personal page // est. 2004 //</p>
+    <p>Personal page &bull; est. 2004</p>
   </div>
 
   <table class="layout" cellpadding="0" cellspacing="0" border="0">
@@ -290,7 +288,7 @@
 
   <div id="footer">
     &copy; 2004 Your Name. Hosted on GitHub Pages.<br>
-    <span class="glitch">best viewed in a dark room.</span>
+    Best viewed in Internet Explorer 6.0 at 1024x768.
   </div>
 
 </div>
