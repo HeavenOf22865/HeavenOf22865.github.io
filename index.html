@@ -3,6 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dess Holiday</title>
+    <style>
+        /* ===== BASE Y2K STYLE ===== */
+        body {
+            /* Фоновая картинка из репозитория */
+            background-image: url('background.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            background-color: #050000;
+            
+            color: #c0b0b0;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        /* Полупрозрачная подложка, чтобы текст читался поверх фона */
+        .wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: rgba(5, 0, 0, 0.85);
+            padding: 25px;
+            border-top: 2px solid #4a0000;
+            border-bottom: 2px solid #4a0000;
+        }
+
+        /* ===== TYPOGRAPHY & LINKS ===== */
+        h1 {
+            font-family: 'Courier New', Courier, monospace;
+            color: #800000;
+            font-size: 2.2em;
+            text-align: center;
+            margin: 0;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        a {
+            color: #a00000;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ff3333;
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px dashed #4a0000;
+            margin: 20px 0;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            color: #888;
+            margin: 0 10px;
+        }
+
+        /* ===== LAYOUT ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            vertical-align: top;
+        }
+
+        .sidebar {
+            width: 180px;
+            padding-right: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+        }
+
+        .main-text {
+            padding-left: 20px;
+            border-left: 1px solid #2a0000;
+        }
+
+        /* ===== SIDEBAR ELEMENTS ===== */
+        .side-title {
+            color: #800000;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .counter {
+            color: #00ff00;
+            background: #000;
+            padding: 4px;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            border: 1px inset #333;
+        }
+
+        .side-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+        }
+
+        .side-list li {
+            margin-bottom: 4px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .section-title {
+            font-family: 'Courier New', Courier, monospace;
+            color: #800000;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            color: #fff;
+        }
+
+        .glitch {
+            color: #ff4444;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+
+        .strikethrough {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .player {
+            background: #000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 5px;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            border: 1px solid #222;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10px;
+            color: #444;
+            margin-top: 30px;
+        }
+        
+        /* Адаптив для мобилок */
+        @media (max-width: 600px) {
+            td { display: block; width: 100%; }
+            .sidebar { padding-right: 0; margin-bottom: 20px; }
+            .main-text { padding-left: 0; border-left: none; border-top: 1px solid #2a0000; padding-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- HEADER -->
+        <h1>Dess Holiday</h1>
+        <div class="subtitle">...still waiting by the door...</div>
+
+        <!-- NAV -->
+        <div class="nav">
+            <a href="#about">About</a> | 
+            <a href="#sister">Sister</a> | 
+            <a href="#music">Music</a> | 
+            <a href="#diary">Diary</a>
+        </div>
+        
+        <hr>
+
+        <!-- MARQUEE -->
+        <div style="background:#000; color:#800000; font-family:'Courier New'; font-size:11px; padding:2px 0;">
+            <marquee scrollamount="2">☆ DO NOT FORGET ME ☆</marquee>
+        </div>
+
+        <br>
+
+        <!-- MAIN LAYOUT -->
+        <table>
+            <tr>
+                <!-- SIDEBAR -->
+                <td class="sidebar">
+                    <div class="side-title">Status</div>
+                    <div style="color:#ff4444; margin-bottom:15px;">MISSING</div>
+
+                    <div class="side-title">Visitors</div>
+                    <div class="counter">0 0 1 2 4</div>
+
+                    <div class="side-title">Navigate</div>
+                    <ul class="side-list">
+                        <li><a href="#">» home</a></li>
+                        <li><a href="#about">» about</a></li>
+                        <li><a href="#music">» guitar</a></li>
+                        <li><a href="#diary">» diary</a></li>
+                        <li><a href="#">» guestbook</a></li>
+                    </ul>
+                </td>
+
+                <!-- MAIN TEXT -->
+                <td class="main-text">
+                    
+                    <div id="about">
+                        <div class="section-title">About</div>
+                        <p>I'm Dess. Older sister. I play guitar. I live in Hometown.</p>
+                        <p>It's quiet here. <span class="glitch">Too quiet.</span></p>
+                        <p>I used to hang out by the lake with Kris and Asriel. We wondered what was on the other side.</p>
+                        <p>If you're reading this, <span class="highlight">please leave a comment</span>.</p>
+                    </div>
+
+                    <hr>
+
+                    <div id="sister">
+                        <div class="section-title">Noelle</div>
+                        <p>She's shy, but she's got a good heart. I'd do anything to protect her.</p>
+                        <p>She wrote me a poem once. <em>"Hey, look, Elly! Yours has more hidden underneath!"</em></p>
+                        <p><span class="glitch">I hope she's doing okay.</span></p>
+                    </div>
+
+                    <hr>
+
+                    <div id="music">
+                        <div class="section-title">Music</div>
+                        <p>Punk rock. Loud, raw. Old records under my bed.</p>
+                        <p>I play guitar. It's my favorite. I used to play in the living room until someone told me to stop. <span class="strikethrough">(It's fine.)</span></p>
+                        
+                        <div class="player">
+                            Now Playing: findher.mp3
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div id="diary">
+                        <div class="section-title">Diary</div>
+                        <p><strong>Entry 01:</strong> The door is still closed. The town feels empty.</p>
+                        <p><strong>Entry 02:</strong> The line is dead. The wind sounds like a breaking string.</p>
+                        <p><strong>Entry 03:</strong> I don't know where I am. <span class="highlight">But I know I was here.</span></p>
+                    </div>
+
+                </td>
+            </tr>
+        </table>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Best viewed in 800x600.<br>
+            © 200X December Holiday.
+        </div>
+    </div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dess Holiday // December</title>
     <style>
         /* ===== Y2K / RETRO WEB RESET ===== */
