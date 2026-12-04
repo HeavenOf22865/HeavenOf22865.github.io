@@ -3,298 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Placeholder Title - Personal Site</title>
+<title>My Personal Page</title>
 <style>
-  /* Base styles */
-  body {
-    background-image: url('background.jpg');
-    background-repeat: repeat;
-    background-attachment: fixed;
-    font-family: "Verdana", "Tahoma", sans-serif;
-    font-size: 12px;
-    color: #333333;
+  /* Сброс стилей */
+  * {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px 0;
-    line-height: 1.4;
-  }
-  
-  a { color: #4a4a8a; text-decoration: underline; }
-  a:hover { color: #000000; text-decoration: none; }
-  
-  /* Layout */
-  #container {
-    width: 950px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    border: 2px solid #222222;
-  }
-
-  #header {
-    width: 100%;
-    height: 160px;
-    background-color: #dcdcdc;
-    border-bottom: 2px solid #222222;
-    text-align: center;
-    /* Placeholder for a big graphic banner */
-    display: table-cell;
-    vertical-align: middle;
-    font-family: "Times New Roman", serif;
-    font-size: 48px;
-    font-weight: bold;
-    color: #555555;
-    letter-spacing: 2px;
-  }
-
-  #layout-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .sidebar {
-    width: 180px;
-    background-color: #f4f4f4;
-    vertical-align: top;
-    padding: 10px;
-  }
-
-  #center-col {
-    background-color: #ffffff;
-    vertical-align: top;
-    padding: 10px;
-    border-left: 1px solid #999999;
-    border-right: 1px solid #999999;
-  }
-
-  /* Boxes & Modules */
-  .box {
-    border: 1px solid #333333;
-    background-color: #ffffff;
-    margin-bottom: 15px;
-  }
-
-  .box-title {
-    background-color: #444444;
-    color: #ffffff;
-    font-weight: bold;
-    text-align: center;
-    padding: 3px 0;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 1px solid #333333;
-  }
-
-  .box-content {
-    padding: 8px;
-    font-size: 11px;
-  }
-
-  /* Sidebar Navigation */
-  .nav-links {
-    list-style: none;
     padding: 0;
-    margin: 0;
+  }
+
+  body {
+    /* Исправление обоев: растягиваем на весь экран, фиксируем, центрируем */
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-color: #0d0d0d; /* Запасной цвет, если картинки нет */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #cccccc;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  a {
+    color: #8bb5dd; /* Спокойный сине-серый */
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    color: #ffffff;
+    background-color: #333;
+  }
+
+  /* Главный контейнер */
+  .container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #141414;
+    border: 1px solid #333333;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8); /* Легкая тень, чтобы отделить от леса */
+  }
+
+  /* Шапка */
+  .header {
     text-align: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
   }
 
-  .nav-links li {
-    margin-bottom: 4px;
+  .header h1 {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 28px;
+    font-weight: normal;
+    color: #eeeeee;
+    letter-spacing: 2px;
+    text-transform: uppercase;
   }
 
-  .nav-links a {
-    display: block;
-    border: 1px solid #999999;
-    background-color: #e8e8e8;
-    padding: 3px;
-    text-decoration: none;
-    color: #333333;
+  .header p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
   }
 
-  .nav-links a:hover {
-    background-color: #d0d0d0;
-    border-color: #333333;
+  /* Сетка из двух колонок */
+  .layout {
+    display: flex;
+    gap: 40px;
   }
 
-  /* Center Content Specifics */
-  .content-box {
-    border: 1px dashed #777777;
-    padding: 10px;
-    margin-bottom: 15px;
-    background-color: #fafafa;
+  /* Левая колонка (меню) */
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
   }
 
-  .content-title {
-    font-weight: bold;
-    margin-bottom: 5px;
+  .nav-title {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+
+  .nav-list li {
+    margin-bottom: 8px;
     font-size: 13px;
-    color: #222222;
   }
 
+  .nav-list a {
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .nav-list a:hover {
+    text-decoration: underline;
+  }
+
+  .nav-list span {
+    color: #555;
+    margin-right: 5px;
+  }
+
+  /* Правая колонка (контент) */
+  .content {
+    flex-grow: 1;
+  }
+
+  .content-section {
+    margin-bottom: 30px;
+  }
+
+  .content-section h2 {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    color: #ddd;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #444;
+    padding-bottom: 5px;
+  }
+
+  .content-section p {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #bbb;
+  }
+
+  .content-section ul {
+    list-style-type: square;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #bbb;
+  }
+
+  .content-section ul li {
+    margin-bottom: 5px;
+  }
+
+  /* Блок кнопок 88x31 */
   .badges {
-    margin-top: 15px;
-    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .badge {
-    display: inline-block;
     width: 88px;
     height: 31px;
-    background-color: #e0e0e0;
-    border: 1px solid #000000;
-    line-height: 31px;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    color: #666;
+    font-family: "Courier New", monospace;
     font-size: 10px;
-    font-weight: bold;
-    color: #000;
-    margin: 2px;
-    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
   }
 
-  /* Footer */
-  #footer {
-    background-color: #e8e8e8;
-    border-top: 2px solid #222222;
+  .badge:hover {
+    border-color: #777;
+    color: #999;
+    background-color: #222;
+  }
+
+  /* Футер */
+  .footer {
     text-align: center;
-    padding: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
     font-size: 11px;
-    color: #555555;
+    color: #666;
+    font-family: "Courier New", monospace;
+  }
+
+  /* Адаптивность для мобилок */
+  @media (max-width: 700px) {
+    .layout {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .sidebar {
+      width: 100%;
+    }
+    .container {
+      padding: 20px;
+    }
   }
 </style>
 </head>
 <body>
 
-<center>
-<div id="container">
+<div class="container">
   
-  <div id="header">
-    [ PLACEHOLDER BANNER GRAPHIC ]
+  <div class="header">
+    <h1>[ YOUR NAME / PLACEHOLDER ]</h1>
+    <p>Personal page / est. 2024</p>
   </div>
 
-  <table id="layout-table">
-    <tr>
+  <div class="layout">
+    
+    <!-- Боковая панель -->
+    <div class="sidebar">
+      <div class="nav-title">// Navigation</div>
+      <ul class="nav-list">
+        <li><a href="#about"><span>&gt;</span> About Me</a></li>
+        <li><a href="#interests"><span>&gt;</span> Interests</a></li>
+        <li><a href="#projects"><span>&gt;</span> Projects</a></li>
+        <li><a href="#links"><span>&gt;</span> Links</a></li>
+        <li><a href="#guestbook"><span>&gt;</span> Guestbook</a></li>
+      </ul>
+
+      <div class="nav-title">// Contact</div>
+      <ul class="nav-list">
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="content">
       
-      <!-- LEFT SIDEBAR -->
-      <td class="sidebar">
-        
-        <div class="box">
-          <div class="box-title">Visitor Count</div>
-          <div class="box-content" style="text-align: center; letter-spacing: 2px; font-family: monospace; font-size: 14px;">
-            000,000
-          </div>
-        </div>
+      <div class="content-section" id="about">
+        <h2>// About Me</h2>
+        <p>Hello and welcome to my corner of the internet. I am a placeholder text, currently residing in a digital void. I enjoy long walks on the beach and fixing broken HTML code from 2003.</p>
+        <p>This page is a work in progress. I will be updating it with more information about myself, my hobbies, and whatever else I find interesting.</p>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Main</div>
-          <div class="box-content">
-            <ul class="nav-links">
-              <li><a href="#">Home</a></li>
-              <li><a href="#">About Me</a></li>
-              <li><a href="#">Journal</a></li>
-              <li><a href="#">Gallery</a></li>
-              <li><a href="#">Guestbook</a></li>
-            </ul>
-          </div>
-        </div>
+      <div class="content-section" id="interests">
+        <h2>// Interests</h2>
+        <p>Here are a few things I am currently obsessed with:</p>
+        <ul>
+          <li><b>Web design:</b> Specifically the raw, unpolished aesthetic of the early 2000s.</li>
+          <li><b>Music:</b> [Genre] and [Band Name].</li>
+          <li><b>Gaming:</b> Currently playing [Game Title].</li>
+          <li><b>Reading:</b> [Book Title] by [Author].</li>
+        </ul>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Interests</div>
-          <div class="box-content">
-            <ul class="nav-links">
-              <li><a href="#">Topic One</a></li>
-              <li><a href="#">Topic Two</a></li>
-              <li><a href="#">Topic Three</a></li>
-              <li><a href="#">Links</a></li>
-            </ul>
-          </div>
-        </div>
+      <div class="content-section" id="projects">
+        <h2>// Projects</h2>
+        <p>Things I am working on:</p>
+        <ul>
+          <li><b>[Project Name 1]:</b> Short description of what this is and why I made it.</li>
+          <li><b>[Project Name 2]:</b> Another placeholder for a future project.</li>
+        </ul>
+      </div>
 
-      </td>
+      <div class="content-section" id="links">
+        <h2>// Links</h2>
+        <p>Check out these cool sites:</p>
+        <ul>
+          <li><a href="#">Neocities</a> - The new home of the old web.</li>
+          <li><a href="#">Straw.page</a> - Inspiration for this layout.</li>
+          <li><a href="#">Placeholder Link</a> - Your friend's website.</li>
+        </ul>
+      </div>
 
-      <!-- CENTER COLUMN -->
-      <td id="center-col">
-        
-        <div class="content-box">
-          <div class="content-title">Welcome to my website!</div>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        </div>
+      <!-- Кнопки -->
+      <div class="badges">
+        <span class="badge">BUTTON<br>88x31</span>
+        <span class="badge">BUTTON<br>88x31</span>
+        <span class="badge">BUTTON<br>88x31</span>
+      </div>
 
-        <table width="100%" cellpadding="0" cellspacing="10" border="0">
-          <tr>
-            <td width="50%" valign="top">
-              <div class="content-box" style="height: 100%; margin-bottom: 0;">
-                <div class="content-title">Site Notice</div>
-                <p>This site contains placeholder text. You have been warned. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
-              </div>
-            </td>
-            <td width="50%" valign="top">
-              <div class="content-box" style="height: 100%; margin-bottom: 0;">
-                <div class="content-title">Updates / Shoutbox</div>
-                <p><b>User123:</b> Lorem ipsum dolor sit amet.<br>
-                <b>User456:</b> Consectetur adipiscing elit.<br>
-                <b>User789:</b> Sed do eiusmod tempor incididunt.</p>
-              </div>
-            </td>
-          </tr>
-        </table>
+    </div>
+  </div>
 
-        <br>
-
-        <div class="content-box">
-          <div class="content-title">More Information</div>
-          <p>If you'd like to reach me, you can find my contact details on the about page, or simply leave a comment in the guestbook. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </div>
-
-        <div class="badges">
-          <!-- Placeholders for 88x31 buttons -->
-          <span class="badge">BUTTON 88x31</span>
-          <span class="badge">BUTTON 88x31</span>
-          <span class="badge">BUTTON 88x31</span>
-          <span class="badge">BUTTON 88x31</span>
-        </div>
-
-      </td>
-
-      <!-- RIGHT SIDEBAR -->
-      <td class="sidebar">
-        
-        <div class="box">
-          <div class="box-title">Recent Activity</div>
-          <div class="box-content" style="background-color: #222; color: #ccc;">
-            <p><span style="color: #888;">[12:00]</span> <b style="color: #fff;">User1:</b> Lorem ipsum.</p>
-            <p><span style="color: #888;">[12:05]</span> <b style="color: #fff;">User2:</b> Dolor sit amet.</p>
-            <p><span style="color: #888;">[12:15]</span> <b style="color: #fff;">User3:</b> Consectetur.</p>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="box-title">Updates</div>
-          <div class="box-content">
-            <p><b>Month DD:</b> Placeholder update text goes right here.</p>
-            <p><b>Month DD:</b> Another placeholder update for the layout.</p>
-            <p><b>Month DD:</b> Finished setting up the new design.</p>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="box-title">Currently Listening</div>
-          <div class="box-content">
-            <p>Artist Name - <i>Song Title</i></p>
-            <p style="color: #666; font-size: 10px;">Album: Placeholder Album Name</p>
-          </div>
-        </div>
-
-      </td>
-      
-    </tr>
-  </table>
-
-  <div id="footer">
-    &copy; 200X - Your Name Here. All rights reserved.<br>
-    Best viewed in Netscape Navigator at 800x600 resolution.
+  <div class="footer">
+    &copy; 2024 Your Name.<br>
+    Hosted on GitHub Pages. No trackers, no ads.
   </div>
 
 </div>
-</center>
 
 </body>
 </html>
