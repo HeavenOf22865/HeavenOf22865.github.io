@@ -1,268 +1,215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[PAGE_TITLE]</title>
     <style>
-        /* ===== ОЛДСКУЛЬНАЯ БАЗА ===== */
+        /* Единственный современный CSS, чтобы фон работал корректно */
         body {
             background-image: url('background.jpg');
             background-repeat: repeat;
-            background-color: #000000;
-            color: #a0a0a0;
-            /* Классический Times New Roman без сглаживания */
+            background-attachment: fixed;
+            background-color: #111;
+            margin: 0;
+            padding: 20px 0;
+            /* Старый шрифт, без сглаживания */
             font-family: "Times New Roman", Times, serif;
             font-size: 14px;
-            margin: 0;
-            padding: 10px 0;
-            /* Убираем современное сглаживание шрифтов */
             -webkit-font-smoothing: none;
         }
-
-        a { color: #800000; text-decoration: underline; }
-        a:hover { color: #ff4444; }
-
-        /* ===== ТАБЛИЧНЫЙ ЛЕЙАУТ ===== */
-        .site-table {
-            width: 800px;
-            margin: 0 auto;
-            border-collapse: collapse;
-            background-color: #0a0a0a; /* Темная подложка */
-            border: 2px solid #333;
-        }
-
-        .site-table td {
-            vertical-align: top;
-            padding: 4px;
-            border: 1px solid #222;
-        }
-
-        /* ===== ШАПКА ===== */
-        .header-td {
-            text-align: center;
-            background-color: #050505;
-            border-bottom: 2px dashed #444 !important;
-            padding: 10px !important;
-        }
-
-        .header-title {
-            font-family: "Courier New", Courier, monospace;
-            color: #9ab8c2;
-            font-size: 28px;
-            margin: 0;
-            letter-spacing: 2px;
-            text-transform: lowercase;
-        }
-
-        /* ===== БЛОКИ ===== */
-        .box {
-            background-color: #111;
-            border: 1px solid #444;
-            margin-bottom: 5px;
-        }
-        
-        /* Разные рамки для кринжовости */
-        .box-dashed { border: 1px dashed #555 !important; }
-        .box-dotted { border: 1px dotted #555 !important; }
-
-        .box-header {
-            background-color: #222;
-            color: #9ab8c2;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 11px;
-            font-weight: bold;
-            text-align: center;
-            padding: 2px;
-            border-bottom: 1px solid #444;
-            text-transform: uppercase;
-        }
-
-        .box-content {
-            padding: 5px;
-            font-size: 13px;
-        }
-
-        /* ===== СЧЕТЧИК ===== */
-        .counter {
-            background-color: #000;
-            color: #00ff00;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 16px;
-            text-align: center;
-            letter-spacing: 4px;
-            padding: 2px;
-            border: 1px inset #444;
-            margin: 3px;
-        }
-
-        /* ===== НАВИГАЦИЯ ===== */
-        .nav-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            text-align: center;
-        }
-        .nav-list li {
-            border-bottom: 1px dotted #333;
-        }
-        .nav-list a {
-            display: block;
-            padding: 2px;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 12px;
-            color: #a0a0a0;
-            text-decoration: none;
-        }
-        .nav-list a:hover {
-            background-color: #222;
-            color: #fff;
-        }
-
-        /* ===== ТЕКСТ ===== */
-        p { margin: 5px 0; }
-        .glitch { color: #ff4444; font-family: "Courier New"; }
-        .highlight { color: #fff; font-weight: bold; }
-
-        /* ===== ПЛЕЙСХОЛДЕРЫ ===== */
-        .img-ph {
-            background-color: #000;
-            border: 1px solid #333;
-            text-align: center;
-            padding: 20px 0;
-            color: #555;
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            margin-bottom: 5px;
-        }
-        
-        /* ===== ЧАТ ===== */
-        .chat-msg {
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            border-bottom: 1px dotted #333;
-            padding: 2px 0;
-        }
-        .chat-user { color: #9ab8c2; }
-
-        /* ===== ФУТЕР ===== */
-        .footer {
-            text-align: center;
-            font-family: "Courier New", monospace;
-            font-size: 10px;
-            color: #555;
-            padding: 10px !important;
-            border-top: 2px solid #333 !important;
-        }
+        a { color: #800000; }
+        a:hover { color: #ff0000; }
     </style>
 </head>
 <body>
 
-    <!-- ОСНОВНАЯ ТАБЛИЦА САЙТА -->
-    <table class="site-table" cellspacing="0" cellpadding="0">
+    <center>
+    <!-- ГЛАВНАЯ ТАБЛИЦА САЙТА -->
+    <!-- Жесткая ширина, черный фон, серая рамка -->
+    <table width="900" border="1" cellspacing="0" cellpadding="4" bordercolor="#444444" bgcolor="#000000">
         
         <!-- ШАПКА -->
         <tr>
-            <td colspan="3" class="header-td">
-                <h1 class="header-title">[header_title]</h1>
+            <td colspan="3" bgcolor="#111111" align="center">
+                <font face="Courier New" size="6" color="#800000"><b>[HEADER_TITLE]</b></font>
+                <br>
+                <font face="Courier New" size="2" color="#666666">[SUBTITLE_PLACEHOLDER]</font>
             </td>
         </tr>
 
-        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <!-- ОСНОВНОЙ ЛЕЙАУТ: 3 КОЛОНКИ -->
         <tr>
-            <!-- ЛЕВАЯ КОЛОНКА -->
-            <td width="150">
-                <div class="box">
-                    <div class="box-header">[counter_title]</div>
-                    <div class="counter">[000000]</div>
-                </div>
+            <!-- ЛЕВАЯ КОЛОНКА (НАВИГАЦИЯ) -->
+            <td width="150" valign="top" bgcolor="#0a0a0a">
+                
+                <!-- Блок счетчика -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#333333" bgcolor="#111111">
+                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[COUNTER_TITLE]</b></font></td></tr>
+                    <tr><td align="center" bgcolor="#000000">
+                        <font face="Courier New" size="3" color="#00ff00">[000000]</font>
+                    </td></tr>
+                </table>
+                <br>
+                
+                <!-- Блок навигации (стиль кнопок Win98) -->
+                <table width="100%" border="1" cellspacing="1" cellpadding="2" bordercolor="#555555" bgcolor="#222222">
+                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[NAV_TITLE]</b></font></td></tr>
+                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_1]</font></a></td></tr>
+                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_2]</font></a></td></tr>
+                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_3]</font></a></td></tr>
+                    <tr><td align="center"><a href="#"><font face="Courier New" size="2" color="#cccccc">[NAV_ITEM_4]</font></a></td></tr>
+                </table>
+                <br>
 
-                <div class="box box-dashed">
-                    <div class="box-header">[nav_title]</div>
-                    <ul class="nav-list">
-                        <li><a href="#">[nav_1]</a></li>
-                        <li><a href="#">[nav_2]</a></li>
-                        <li><a href="#">[nav_3]</a></li>
-                        <li><a href="#">[nav_4]</a></li>
-                        <li><a href="#">[nav_5]</a></li>
-                    </ul>
-                </div>
+                <!-- Статус -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#333333" bgcolor="#111111">
+                    <tr><td align="center"><font face="Courier New" size="1" color="#9ab8c2"><b>[STATUS_TITLE]</b></font></td></tr>
+                    <tr><td align="center">
+                        <font face="Courier New" size="2" color="#ff4444">[STATUS_PLACEHOLDER]</font>
+                    </td></tr>
+                </table>
 
-                <div class="box">
-                    <div class="box-header">[status_title]</div>
-                    <div class="box-content" style="text-align:center; color:#ff4444; font-family:'Courier New'; font-size:11px;">
-                        [STATUS]
-                    </div>
-                </div>
             </td>
 
-            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
-            <td width="400">
-                <div class="img-ph">[banner_image.jpg]</div>
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА (КОНТЕНТ) -->
+            <td width="500" valign="top" bgcolor="#050505">
+                
+                <!-- Плейсхолдер для баннера -->
+                <center>
+                    <table width="100%" border="1" cellspacing="0" cellpadding="20" bordercolor="#333333" bgcolor="#000000">
+                        <tr><td align="center">
+                            <font face="Courier New" size="2" color="#555555">[BANNER_IMAGE.JPG]</font>
+                        </td></tr>
+                    </table>
+                </center>
+                <br>
 
-                <div class="box">
-                    <div class="box-content">
-                        <p>[INTRO_TEXT] <a href="#">[LINK]</a> [MORE_TEXT]</p>
-                    </div>
-                </div>
+                <!-- Блок с текстом 1 (Сплошная рамка) -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="5" bordercolor="#444444" bgcolor="#0a0a0a">
+                    <tr><td>
+                        <font face="Times New Roman" size="3" color="#cccccc">
+                        [LOREM_IPSUM_TEXT_PLACEHOLDER_1] <a href="#">[LINK]</a> [MORE_TEXT_HERE].
+                        </font>
+                    </td></tr>
+                </table>
+                <br>
 
-                <div class="box box-dotted" style="border-color: #800000 !important;">
-                    <div class="box-content" style="color: #cc6666; font-size: 12px;">
-                        [WARNING_TEXT] <span class="glitch">[GLITCH]</span>
-                    </div>
-                </div>
+                <!-- Блок с предупреждением (Пунктирная рамка) -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="5" bordercolor="#800000" style="border-style: dashed;" bgcolor="#110000">
+                    <tr><td>
+                        <font face="Courier New" size="2" color="#cc6666">
+                        [WARNING_TEXT_PLACEHOLDER] <span style="color:#ff0000; font-weight:bold;">[GLITCH_TEXT]</span>
+                        </font>
+                    </td></tr>
+                </table>
+                <br>
 
-                <div class="box">
-                    <div class="box-header">[section_title]</div>
-                    <div class="box-content">
-                        <p>[PARAGRAPH_1]</p>
-                        <p>[PARAGRAPH_2]</p>
-                    </div>
-                </div>
+                <!-- Блок с текстом 2 (Заголовок + текст) -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="0" bordercolor="#444444">
+                    <tr>
+                        <td bgcolor="#222222" align="center" style="border-bottom: 1px solid #444;">
+                            <font face="Courier New" size="2" color="#9ab8c2"><b>[SECTION_TITLE_2]</b></font>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td bgcolor="#0a0a0a" style="padding: 5px;">
+                            <font face="Times New Roman" size="3" color="#cccccc">
+                            [PARAGRAPH_1_PLACEHOLDER]<br><br>
+                            [PARAGRAPH_2_PLACEHOLDER]
+                            </font>
+                        </td>
+                    </tr>
+                </table>
+                <br>
 
-                <div class="img-ph" style="height: 150px;">[content_image.jpg]</div>
+                <!-- Плейсхолдер для картинки контента -->
+                <center>
+                    <table width="100%" border="1" cellspacing="0" cellpadding="40" bordercolor="#333333" bgcolor="#000000">
+                        <tr><td align="center">
+                            <font face="Courier New" size="2" color="#555555">[CONTENT_IMAGE.JPG]</font>
+                        </td></tr>
+                    </table>
+                </center>
+
             </td>
 
-            <!-- ПРАВАЯ КОЛОНКА -->
-            <td width="180">
-                <div class="box">
-                    <div class="box-header">[chat_title]</div>
-                    <div class="box-content" style="padding: 2px;">
-                        <div class="chat-msg"><span class="chat-user">[user_1]</span>: [msg_1]</div>
-                        <div class="chat-msg"><span class="chat-user">[user_2]</span>: [msg_2]</div>
-                        <div class="chat-msg"><span class="chat-user">[user_3]</span>: [msg_3]</div>
-                        <div class="chat-msg"><span class="chat-user">[user_4]</span>: [msg_4]</div>
-                    </div>
-                </div>
+            <!-- ПРАВАЯ КОЛОНКА (ЧАТ, АПДЕЙТЫ) -->
+            <td width="200" valign="top" bgcolor="#0a0a0a">
+                
+                <!-- Чат -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" bgcolor="#111111">
+                    <tr>
+                        <td bgcolor="#222222" align="center">
+                            <font face="Courier New" size="1" color="#9ab8c2"><b>[CHAT_TITLE]</b></font>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <font face="Courier New" size="1" color="#888888">
+                            <span style="color:#9ab8c2;">[USER_1]</span>: [MSG_PLACEHOLDER_1]<br>
+                            <hr size="1" color="#333333">
+                            <span style="color:#9ab8c2;">[USER_2]</span>: [MSG_PLACEHOLDER_2]<br>
+                            <hr size="1" color="#333333">
+                            <span style="color:#9ab8c2;">[USER_3]</span>: [MSG_PLACEHOLDER_3]<br>
+                            <hr size="1" color="#333333">
+                            <span style="color:#9ab8c2;">[USER_4]</span>: [MSG_PLACEHOLDER_4]
+                            </font>
+                        </td>
+                    </tr>
+                </table>
+                <br>
 
-                <div class="box box-dashed">
-                    <div class="box-header">[updates_title]</div>
-                    <div class="box-content" style="font-family:'Courier New'; font-size:10px; color:#888;">
-                        <p>[date_1]: [update_1]</p>
-                        <p>[date_2]: [update_2]</p>
-                        <p>[date_3]: [update_3]</p>
-                    </div>
-                </div>
+                <!-- Апдейты -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" style="border-style: dotted;" bgcolor="#111111">
+                    <tr>
+                        <td bgcolor="#222222" align="center">
+                            <font face="Courier New" size="1" color="#9ab8c2"><b>[UPDATES_TITLE]</b></font>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <font face="Courier New" size="1" color="#888888">
+                            [DATE_1]: [UPDATE_PLACEHOLDER_1]<br><br>
+                            [DATE_2]: [UPDATE_PLACEHOLDER_2]<br><br>
+                            [DATE_3]: [UPDATE_PLACEHOLDER_3]
+                            </font>
+                        </td>
+                    </tr>
+                </table>
+                <br>
+                
+                <!-- Музыка -->
+                <table width="100%" border="1" cellspacing="0" cellpadding="2" bordercolor="#444444" bgcolor="#111111">
+                    <tr>
+                        <td bgcolor="#222222" align="center">
+                            <font face="Courier New" size="1" color="#9ab8c2"><b>[MUSIC_TITLE]</b></font>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <font face="Courier New" size="1" color="#888888">
+                            ► [SONG_PLACEHOLDER_1]<br>
+                            ► [SONG_PLACEHOLDER_2]<br>
+                            ► [SONG_PLACEHOLDER_3]
+                            </font>
+                        </td>
+                    </tr>
+                </table>
 
-                <div class="box">
-                    <div class="box-header">[music_title]</div>
-                    <div class="box-content" style="font-family:'Courier New'; font-size:11px; color:#888;">
-                        <p>► [song_1]</p>
-                        <p>► [song_2]</p>
-                        <p>► [song_3]</p>
-                    </div>
-                </div>
             </td>
         </tr>
 
         <!-- ФУТЕР -->
         <tr>
-            <td colspan="3" class="footer">
-                [FOOTER_TEXT]
+            <td colspan="3" bgcolor="#111111" align="center">
+                <font face="Courier New" size="1" color="#555555">
+                    [FOOTER_TEXT_PLACEHOLDER] | [COPYRIGHT_200X]
+                </font>
             </td>
         </tr>
 
     </table>
+    </center>
 
 </body>
 </html>
