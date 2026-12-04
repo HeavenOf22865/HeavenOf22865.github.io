@@ -4,64 +4,64 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>My Personal Page</title>
 <style type="text/css">
-  /* Базовые стили (возвращаем классику) */
+  /* Базовые стили */
   body {
     background-image: url('background.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
-    background-color: #0d0a09; /* Темный фон на случай если картинка не прогрузится */
+    background-color: #0d0a09;
     font-family: Tahoma, Verdana, Arial, sans-serif;
     font-size: 12px;
-    color: #d4c4b7; /* Бледно-кремовый текст */
+    color: #33221e; /* Темно-коричневый текст */
     margin: 0;
     padding: 30px 10px;
-    text-align: center; 
+    text-align: center;
   }
 
-  /* Классические ссылки в цветах Десс */
+  /* Ссылки в стиле Десс */
   a {
-    color: #c75d5d; /* Ржаво-красный */
+    color: #a03c3c; /* Ржаво-красный */
     text-decoration: underline;
   }
   
   a:hover {
-    color: #e8a87c; /* Бледно-оранжевый */
+    color: #551b1b; /* Темно-бордовый при наведении */
     text-decoration: none;
   }
 
-  /* Главный контейнер */
+  /* Главный контейнер (здесь виден background2.jpg) */
   #container {
     width: 850px;
     margin: 0 auto;
     text-align: left;
     background-image: url('background2.jpg');
     background-repeat: repeat;
-    border: 2px solid #3e2f2a; /* Темно-коричневая рамка */
-    box-shadow: 0 0 20px rgba(0,0,0,0.8); /* Легкая тень для отделения от леса */
+    border: 2px solid #2b1f1b; /* Темная рамка */
+    box-shadow: 0 0 15px rgba(0,0,0,0.8);
   }
 
   /* Шапка */
   #header {
     padding: 20px;
     text-align: center;
-    border-bottom: 2px solid #3e2f2a;
-    background-color: #1a1412; /* Глухой темно-коричневый фон */
+    border-bottom: 2px solid #2b1f1b;
+    background-color: #2b1f1b; /* Темный глухой фон */
   }
 
   #header h1 {
-    font-family: "Times New Roman", Times, serif; /* Старый добрый шрифт заголовков */
+    font-family: "Times New Roman", Times, serif;
     font-size: 26px;
     font-weight: bold;
     margin: 0 0 5px 0;
     letter-spacing: 1px;
-    color: #e8d5b5;
+    color: #e8d5b5; /* Светло-кремовый */
   }
 
   #header p {
     margin: 0;
     font-size: 11px;
-    color: #8a7a6e;
+    color: #9e8a7e;
   }
 
   /* Табличная верстка */
@@ -70,48 +70,47 @@
     border-collapse: collapse;
   }
 
-  /* Левая колонка (Меню) */
+  /* Левая колонка */
   td.sidebar {
     width: 190px;
     vertical-align: top;
     padding: 10px;
-    border-right: 1px solid #3e2f2a;
-    background-color: #14100e; /* Темная подложка */
+    border-right: 1px solid #2b1f1b;
+    /* Прозрачный фон, чтобы был виден background2.jpg */
   }
 
   /* Центральная колонка */
   td.main-content {
     vertical-align: top;
     padding: 15px;
-    background-color: #1a1412; /* Чуть светлее сайдбара */
+    /* Прозрачный фон */
   }
 
-  /* Блоки-коробочки */
+  /* Блоки-коробочки (светлые, классические) */
   .box {
-    border: 1px solid #3e2f2a;
-    background-color: #110e0c;
+    border: 1px solid #5c3a3a; /* Темно-коричневая рамка */
+    background-color: #f4ece1; /* Теплый кремовый фон */
     margin-bottom: 15px;
   }
 
   .box-title {
-    background-color: #4a2e2e; /* Темно-бордовый, как куртка */
-    border-bottom: 1px solid #3e2f2a;
-    color: #e8d5b5;
+    background-color: #5c3a3a; /* Темно-коричневый, как куртка */
+    border-bottom: 1px solid #2b1f1b;
+    color: #f4ece1;
     font-weight: bold;
     padding: 5px 10px;
     font-size: 11px;
     text-transform: uppercase;
-    font-family: Tahoma, Verdana, Arial, sans-serif;
   }
 
   .box-content {
-    padding: 10px;
+    padding: 12px;
     font-size: 12px;
     line-height: 1.6;
-    color: #c9b8a9;
+    color: #33221e; /* Темно-коричневый текст */
   }
 
-  /* Списки в меню */
+  /* Меню слева */
   ul.nav-list {
     list-style-type: none;
     padding: 0;
@@ -125,26 +124,28 @@
   ul.nav-list li a {
     text-decoration: none;
     display: block;
-    font-family: Tahoma, Verdana, Arial, sans-serif;
+    color: #a03c3c;
+    font-weight: bold;
   }
 
   ul.nav-list li a:before {
     content: "» ";
-    color: #556b52; /* Болотно-зеленый акцент (цвет рогов) */
+    color: #556b52; /* Болотно-зеленый (цвет рогов) */
   }
 
   ul.nav-list li a:hover {
-    background-color: #2a1e1a; /* Подсветка при наведении */
+    background-color: #e6dacb; /* Легкая подсветка */
+    color: #551b1b;
   }
 
-  /* Контент */
+  /* Текст внутри блоков */
   .box-content h2 {
     font-family: "Times New Roman", Times, serif;
     font-size: 18px;
     margin: 0 0 10px 0;
-    border-bottom: 1px dashed #4a2e2e;
+    border-bottom: 1px dashed #a03c3c;
     padding-bottom: 3px;
-    color: #c75d5d; /* Ржаво-красный */
+    color: #5c3a3a;
   }
 
   .box-content p {
@@ -161,34 +162,33 @@
   }
 
   .box-content ul li b {
-    color: #e8d5b5;
+    color: #5c3a3a;
   }
 
   /* Кнопки 88x31 */
   .badges {
     text-align: center;
-    margin-top: 15px;
+    margin-top: 20px;
   }
 
   .badge {
     display: inline-block;
     width: 88px;
     height: 31px;
-    background-color: #1a1412;
-    border: 2px inset #3e2f2a; /* Классический вдавленный эффект */
-    color: #8a7a6e;
-    font-size: 9px;
+    background-color: #e8d5b5;
+    border: 2px inset #9e8a7e;
+    color: #5c3a3a;
+    font-size: 10px;
     font-weight: bold;
     line-height: 31px;
     margin: 0 5px;
     text-align: center;
     text-decoration: none;
-    font-family: Tahoma, Verdana, Arial, sans-serif;
   }
   
   .badge:hover {
-    color: #c75d5d;
-    border-color: #4a2e2e;
+    color: #a03c3c;
+    border-color: #5c3a3a;
   }
 
   /* Футер */
@@ -196,9 +196,9 @@
     text-align: center;
     padding: 15px;
     font-size: 11px;
-    border-top: 2px solid #3e2f2a;
-    background-color: #1a1412;
-    color: #8a7a6e;
+    border-top: 2px solid #2b1f1b;
+    background-color: #2b1f1b;
+    color: #9e8a7e;
   }
 </style>
 </head>
@@ -230,7 +230,6 @@
           </div>
         </div>
 
-        <!-- Заменил Contact на Links -->
         <div class="box">
           <div class="box-title">Links</div>
           <div class="box-content" style="padding: 8px;">
@@ -289,7 +288,7 @@
               <li><a href="#">SoundCloud</a> - what I'm listening to / making</li>
             </ul>
             
-            <p style="margin-top: 15px; font-size: 11px; color: #8a7a6e;">Other cool sites:</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #5c3a3a;">Other cool sites:</p>
             <ul>
               <li><a href="#">Neocities</a> - The new home of the old web.</li>
               <li><a href="#">Straw.page</a> - Inspiration for this layout.</li>
