@@ -5,294 +5,239 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[PAGE_TITLE]</title>
     <style>
-        /* ===== ОБЩИЕ СТИЛИ ===== */
+        /* ===== ОЛДСКУЛЬНАЯ БАЗА ===== */
         body {
-            /* Фон повторяется плиткой, как на старых сайтах */
             background-image: url('background.jpg');
             background-repeat: repeat;
-            background-attachment: fixed;
-            background-color: #0a0a0a;
-            
+            background-color: #000000;
             color: #a0a0a0;
-            /* Старый системный шрифт */
-            font-family: Tahoma, Verdana, Arial, sans-serif;
-            font-size: 13px;
+            /* Классический Times New Roman без сглаживания */
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
             margin: 0;
-            padding: 20px 0;
+            padding: 10px 0;
+            /* Убираем современное сглаживание шрифтов */
+            -webkit-font-smoothing: none;
         }
 
-        /* Ссылки */
-        a {
-            color: #b05555;
-            text-decoration: none;
-        }
-        a:hover {
-            color: #ff6666;
-            text-decoration: underline;
-        }
+        a { color: #800000; text-decoration: underline; }
+        a:hover { color: #ff4444; }
 
-        /* ===== КОНТЕЙНЕР ===== */
-        .container {
-            width: 900px;
+        /* ===== ТАБЛИЧНЫЙ ЛЕЙАУТ ===== */
+        .site-table {
+            width: 800px;
             margin: 0 auto;
-            background-color: rgba(15, 15, 15, 0.95);
-            border: 2px solid #444;
-            padding: 10px;
-            box-shadow: 5px 5px 0px #000;
+            border-collapse: collapse;
+            background-color: #0a0a0a; /* Темная подложка */
+            border: 2px solid #333;
+        }
+
+        .site-table td {
+            vertical-align: top;
+            padding: 4px;
+            border: 1px solid #222;
         }
 
         /* ===== ШАПКА ===== */
-        .header {
+        .header-td {
             text-align: center;
-            border-bottom: 2px dashed #333;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
+            background-color: #050505;
+            border-bottom: 2px dashed #444 !important;
+            padding: 10px !important;
         }
 
-        .header h1 {
-            font-family: 'Courier New', Courier, monospace;
+        .header-title {
+            font-family: "Courier New", Courier, monospace;
             color: #9ab8c2;
-            font-size: 32px;
+            font-size: 28px;
             margin: 0;
             letter-spacing: 2px;
             text-transform: lowercase;
-            text-shadow: 2px 2px 0px #000;
         }
 
-        /* ===== СЕТКА (3 КОЛОНКИ) ===== */
-        .layout {
-            display: table;
-            width: 100%;
-        }
-
-        .col-left, .col-mid, .col-right {
-            display: table-cell;
-            vertical-align: top;
-        }
-
-        .col-left { width: 180px; padding-right: 10px; }
-        .col-right { width: 220px; padding-left: 10px; }
-        .col-mid { padding: 0 10px; border-left: 1px solid #333; border-right: 1px solid #333; }
-
-        /* ===== БЛОКИ (БОКСЫ) ===== */
+        /* ===== БЛОКИ ===== */
         .box {
-            background-color: #1a1a1a;
+            background-color: #111;
             border: 1px solid #444;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
+        
+        /* Разные рамки для кринжовости */
+        .box-dashed { border: 1px dashed #555 !important; }
+        .box-dotted { border: 1px dotted #555 !important; }
 
-        .box-title {
-            background-color: #2a2a2a;
+        .box-header {
+            background-color: #222;
             color: #9ab8c2;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
             font-weight: bold;
-            font-size: 12px;
             text-align: center;
-            padding: 3px;
+            padding: 2px;
             border-bottom: 1px solid #444;
             text-transform: uppercase;
         }
 
         .box-content {
-            padding: 8px;
+            padding: 5px;
+            font-size: 13px;
         }
 
-        /* ===== ЛЕВАЯ КОЛОНКА ===== */
-        .counter-box {
+        /* ===== СЧЕТЧИК ===== */
+        .counter {
             background-color: #000;
             color: #00ff00;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: "Courier New", Courier, monospace;
             font-size: 16px;
             text-align: center;
-            letter-spacing: 5px;
-            padding: 5px;
+            letter-spacing: 4px;
+            padding: 2px;
             border: 1px inset #444;
-            margin: 5px;
+            margin: 3px;
         }
 
-        .nav-links {
+        /* ===== НАВИГАЦИЯ ===== */
+        .nav-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            text-align: center;
         }
-
-        .nav-links li {
-            border-bottom: 1px solid #333;
+        .nav-list li {
+            border-bottom: 1px dotted #333;
         }
-
-        .nav-links a {
+        .nav-list a {
             display: block;
-            padding: 5px 10px;
-            color: #a0a0a0;
+            padding: 2px;
+            font-family: "Courier New", Courier, monospace;
             font-size: 12px;
+            color: #a0a0a0;
+            text-decoration: none;
         }
-
-        .nav-links a:hover {
-            background-color: #2a2a2a;
+        .nav-list a:hover {
+            background-color: #222;
             color: #fff;
         }
 
-        /* ===== ЦЕНТРАЛЬНАЯ КОЛОНКА ===== */
-        .intro-text {
-            background-color: #111;
-            border: 1px solid #444;
-            padding: 10px;
-            margin-bottom: 10px;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 14px;
-            line-height: 1.4;
-        }
+        /* ===== ТЕКСТ ===== */
+        p { margin: 5px 0; }
+        .glitch { color: #ff4444; font-family: "Courier New"; }
+        .highlight { color: #fff; font-weight: bold; }
 
-        .warning-box {
-            border: 1px dashed #800000;
-            background-color: #1a0000;
-            color: #cc6666;
-            padding: 10px;
-            margin-bottom: 10px;
-            font-size: 12px;
-        }
-
-        .glitch {
-            color: #ff4444;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        /* ===== ПРАВАЯ КОЛОНКА ===== */
-        .chat-box {
-            background-color: #111;
-            border: 1px solid #444;
-            padding: 5px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
-
-        .chat-msg {
-            border-bottom: 1px dotted #333;
-            padding: 3px 0;
-        }
-
-        .chat-user {
-            color: #9ab8c2;
-            font-weight: bold;
-        }
-
-        .chat-time {
+        /* ===== ПЛЕЙСХОЛДЕРЫ ===== */
+        .img-ph {
+            background-color: #000;
+            border: 1px solid #333;
+            text-align: center;
+            padding: 20px 0;
             color: #555;
-            font-size: 9px;
-            float: right;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            margin-bottom: 5px;
         }
+        
+        /* ===== ЧАТ ===== */
+        .chat-msg {
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            border-bottom: 1px dotted #333;
+            padding: 2px 0;
+        }
+        .chat-user { color: #9ab8c2; }
 
         /* ===== ФУТЕР ===== */
         .footer {
             text-align: center;
+            font-family: "Courier New", monospace;
             font-size: 10px;
             color: #555;
-            margin-top: 15px;
-            border-top: 2px solid #333;
-            padding-top: 10px;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        /* ===== ПЛЕЙСХОЛДЕРЫ ДЛЯ КАРТИНОК ===== */
-        .img-placeholder {
-            width: 100%;
-            height: 120px;
-            background-color: #000;
-            border: 1px solid #444;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #555;
-            font-family: 'Courier New', Courier, monospace;
-            margin-bottom: 10px;
-            text-align: center;
+            padding: 10px !important;
+            border-top: 2px solid #333 !important;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <!-- ОСНОВНАЯ ТАБЛИЦА САЙТА -->
+    <table class="site-table" cellspacing="0" cellpadding="0">
         
         <!-- ШАПКА -->
-        <div class="header">
-            <h1>[header_title]</h1>
-        </div>
+        <tr>
+            <td colspan="3" class="header-td">
+                <h1 class="header-title">[header_title]</h1>
+            </td>
+        </tr>
 
-        <!-- ОСНОВНАЯ СЕТКА -->
-        <div class="layout">
-            
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <tr>
             <!-- ЛЕВАЯ КОЛОНКА -->
-            <div class="col-left">
+            <td width="150">
                 <div class="box">
-                    <div class="box-title">[visitor_count_title]</div>
-                    <div class="counter-box">[000000]</div>
+                    <div class="box-header">[counter_title]</div>
+                    <div class="counter">[000000]</div>
                 </div>
 
-                <div class="box">
-                    <div class="box-title">[nav_title]</div>
-                    <ul class="nav-links">
-                        <li><a href="#">[nav_item_1]</a></li>
-                        <li><a href="#">[nav_item_2]</a></li>
-                        <li><a href="#">[nav_item_3]</a></li>
-                        <li><a href="#">[nav_item_4]</a></li>
-                        <li><a href="#">[nav_item_5]</a></li>
+                <div class="box box-dashed">
+                    <div class="box-header">[nav_title]</div>
+                    <ul class="nav-list">
+                        <li><a href="#">[nav_1]</a></li>
+                        <li><a href="#">[nav_2]</a></li>
+                        <li><a href="#">[nav_3]</a></li>
+                        <li><a href="#">[nav_4]</a></li>
+                        <li><a href="#">[nav_5]</a></li>
                     </ul>
                 </div>
 
                 <div class="box">
-                    <div class="box-title">[status_title]</div>
-                    <div class="box-content" style="text-align:center; color: #ff4444; font-family: 'Courier New'; font-size: 12px;">
-                        [STATUS_PLACEHOLDER]
+                    <div class="box-header">[status_title]</div>
+                    <div class="box-content" style="text-align:center; color:#ff4444; font-family:'Courier New'; font-size:11px;">
+                        [STATUS]
                     </div>
                 </div>
-            </div>
+            </td>
 
             <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
-            <div class="col-mid">
-                
-                <div class="img-placeholder">
-                    [banner_image.jpg]
-                </div>
-
-                <div class="intro-text">
-                    <p>[INTRO_TEXT_PLACEHOLDER] <a href="#">[LINK_PLACEHOLDER]</a> [MORE_TEXT]</p>
-                </div>
-
-                <div class="warning-box">
-                    [WARNING_TEXT_PLACEHOLDER] <span class="glitch">[GLITCH_TEXT]</span>
-                </div>
+            <td width="400">
+                <div class="img-ph">[banner_image.jpg]</div>
 
                 <div class="box">
-                    <div class="box-title">[section_title]</div>
                     <div class="box-content">
-                        <p>[PLACEHOLDER_TEXT_PARAGRAPH_1]</p>
-                        <p>[PLACEHOLDER_TEXT_PARAGRAPH_2]</p>
+                        <p>[INTRO_TEXT] <a href="#">[LINK]</a> [MORE_TEXT]</p>
                     </div>
                 </div>
 
-                <div class="img-placeholder" style="height: 200px;">
-                    [content_image.jpg]
+                <div class="box box-dotted" style="border-color: #800000 !important;">
+                    <div class="box-content" style="color: #cc6666; font-size: 12px;">
+                        [WARNING_TEXT] <span class="glitch">[GLITCH]</span>
+                    </div>
                 </div>
 
-            </div>
+                <div class="box">
+                    <div class="box-header">[section_title]</div>
+                    <div class="box-content">
+                        <p>[PARAGRAPH_1]</p>
+                        <p>[PARAGRAPH_2]</p>
+                    </div>
+                </div>
+
+                <div class="img-ph" style="height: 150px;">[content_image.jpg]</div>
+            </td>
 
             <!-- ПРАВАЯ КОЛОНКА -->
-            <div class="col-right">
-                
+            <td width="180">
                 <div class="box">
-                    <div class="box-title">[chat_title]</div>
-                    <div class="chat-box">
-                        <div class="chat-msg"><span class="chat-user">[user_1]</span>: [msg_1] <span class="chat-time">[time_1]</span></div>
-                        <div class="chat-msg"><span class="chat-user">[user_2]</span>: [msg_2] <span class="chat-time">[time_2]</span></div>
-                        <div class="chat-msg"><span class="chat-user">[user_3]</span>: [msg_3] <span class="chat-time">[time_3]</span></div>
-                        <div class="chat-msg"><span class="chat-user">[user_4]</span>: [msg_4] <span class="chat-time">[time_4]</span></div>
+                    <div class="box-header">[chat_title]</div>
+                    <div class="box-content" style="padding: 2px;">
+                        <div class="chat-msg"><span class="chat-user">[user_1]</span>: [msg_1]</div>
+                        <div class="chat-msg"><span class="chat-user">[user_2]</span>: [msg_2]</div>
+                        <div class="chat-msg"><span class="chat-user">[user_3]</span>: [msg_3]</div>
+                        <div class="chat-msg"><span class="chat-user">[user_4]</span>: [msg_4]</div>
                     </div>
                 </div>
 
-                <div class="box">
-                    <div class="box-title">[updates_title]</div>
-                    <div class="box-content" style="font-size: 11px; font-family: 'Courier New'; color: #888;">
+                <div class="box box-dashed">
+                    <div class="box-header">[updates_title]</div>
+                    <div class="box-content" style="font-family:'Courier New'; font-size:10px; color:#888;">
                         <p>[date_1]: [update_1]</p>
                         <p>[date_2]: [update_2]</p>
                         <p>[date_3]: [update_3]</p>
@@ -300,24 +245,24 @@
                 </div>
 
                 <div class="box">
-                    <div class="box-title">[music_title]</div>
-                    <div class="box-content" style="font-size: 11px; font-family: 'Courier New'; color: #888;">
+                    <div class="box-header">[music_title]</div>
+                    <div class="box-content" style="font-family:'Courier New'; font-size:11px; color:#888;">
                         <p>► [song_1]</p>
                         <p>► [song_2]</p>
                         <p>► [song_3]</p>
                     </div>
                 </div>
-
-            </div>
-
-        </div>
+            </td>
+        </tr>
 
         <!-- ФУТЕР -->
-        <div class="footer">
-            [FOOTER_TEXT_PLACEHOLDER]
-        </div>
+        <tr>
+            <td colspan="3" class="footer">
+                [FOOTER_TEXT]
+            </td>
+        </tr>
 
-    </div>
+    </table>
 
 </body>
 </html>
