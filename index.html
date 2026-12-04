@@ -4,49 +4,50 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>My Personal Page</title>
 <style type="text/css">
-  /* Базовые стили */
+  /* Базовые стили (Webcore, старый сайт) */
   body {
     background-image: url('background.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
-    background-color: #0d0a09;
+    background-color: #050505;
     font-family: Tahoma, Verdana, Arial, sans-serif;
     font-size: 12px;
-    color: #33221e; /* Темно-коричневый текст */
+    color: #b0a8a8; /* Блекло-серый с розоватым оттенком */
     margin: 0;
     padding: 30px 10px;
     text-align: center;
   }
 
-  /* Ссылки в стиле Десс */
+  /* Ссылки в цветах Десс */
   a {
-    color: #a03c3c; /* Ржаво-красный */
+    color: #9e3636; /* Ржаво-красный */
     text-decoration: underline;
   }
   
   a:hover {
-    color: #551b1b; /* Темно-бордовый при наведении */
+    color: #d65c5c; /* Ярче при наведении */
     text-decoration: none;
+    background-color: #2a1010;
   }
 
-  /* Главный контейнер (здесь виден background2.jpg) */
+  /* Главный контейнер (виден background2.jpg) */
   #container {
     width: 850px;
     margin: 0 auto;
     text-align: left;
     background-image: url('background2.jpg');
     background-repeat: repeat;
-    border: 2px solid #2b1f1b; /* Темная рамка */
-    box-shadow: 0 0 15px rgba(0,0,0,0.8);
+    border: 2px solid #1a0f0f;
+    box-shadow: 0 0 20px rgba(0,0,0,0.9);
   }
 
   /* Шапка */
   #header {
     padding: 20px;
     text-align: center;
-    border-bottom: 2px solid #2b1f1b;
-    background-color: #2b1f1b; /* Темный глухой фон */
+    border-bottom: 1px dashed #3d1a1a;
+    background-color: rgba(10, 6, 6, 0.9); /* Темная полупрозрачная */
   }
 
   #header h1 {
@@ -54,14 +55,15 @@
     font-size: 26px;
     font-weight: bold;
     margin: 0 0 5px 0;
-    letter-spacing: 1px;
-    color: #e8d5b5; /* Светло-кремовый */
+    letter-spacing: 2px;
+    color: #d9cfcf;
   }
 
   #header p {
     margin: 0;
     font-size: 11px;
-    color: #9e8a7e;
+    color: #7a6666;
+    font-family: "Courier New", Courier, monospace;
   }
 
   /* Табличная верстка */
@@ -75,39 +77,38 @@
     width: 190px;
     vertical-align: top;
     padding: 10px;
-    border-right: 1px solid #2b1f1b;
-    /* Прозрачный фон, чтобы был виден background2.jpg */
+    border-right: 1px dashed #3d1a1a;
   }
 
   /* Центральная колонка */
   td.main-content {
     vertical-align: top;
     padding: 15px;
-    /* Прозрачный фон */
   }
 
-  /* Блоки-коробочки (светлые, классические) */
+  /* Блоки-коробочки (темные, с текстурой фона) */
   .box {
-    border: 1px solid #5c3a3a; /* Темно-коричневая рамка */
-    background-color: #f4ece1; /* Теплый кремовый фон */
+    border: 1px dashed #522424; /* Темно-бордовая пунктирная рамка */
+    background-color: rgba(15, 10, 10, 0.9); /* Почти черный с прозрачностью */
     margin-bottom: 15px;
   }
 
   .box-title {
-    background-color: #5c3a3a; /* Темно-коричневый, как куртка */
-    border-bottom: 1px solid #2b1f1b;
-    color: #f4ece1;
+    background-color: #3b1c1c; /* Глубокий бордовый */
+    border-bottom: 1px dashed #522424;
+    color: #c29b9b;
     font-weight: bold;
     padding: 5px 10px;
     font-size: 11px;
     text-transform: uppercase;
+    letter-spacing: 1px;
   }
 
   .box-content {
     padding: 12px;
     font-size: 12px;
     line-height: 1.6;
-    color: #33221e; /* Темно-коричневый текст */
+    color: #a89b9b;
   }
 
   /* Меню слева */
@@ -124,18 +125,18 @@
   ul.nav-list li a {
     text-decoration: none;
     display: block;
-    color: #a03c3c;
+    color: #9e3636;
     font-weight: bold;
   }
 
   ul.nav-list li a:before {
     content: "» ";
-    color: #556b52; /* Болотно-зеленый (цвет рогов) */
+    color: #3b615e; /* Болотно-бирюзовый акцент (как на артах) */
   }
 
   ul.nav-list li a:hover {
-    background-color: #e6dacb; /* Легкая подсветка */
-    color: #551b1b;
+    background-color: #2a1010;
+    color: #d65c5c;
   }
 
   /* Текст внутри блоков */
@@ -143,9 +144,9 @@
     font-family: "Times New Roman", Times, serif;
     font-size: 18px;
     margin: 0 0 10px 0;
-    border-bottom: 1px dashed #a03c3c;
+    border-bottom: 1px solid #3b1c1c;
     padding-bottom: 3px;
-    color: #5c3a3a;
+    color: #b35c5c;
   }
 
   .box-content p {
@@ -162,33 +163,17 @@
   }
 
   .box-content ul li b {
-    color: #5c3a3a;
+    color: #c9baba;
   }
 
-  /* Кнопки 88x31 */
-  .badges {
-    text-align: center;
-    margin-top: 20px;
-  }
-
-  .badge {
-    display: inline-block;
-    width: 88px;
-    height: 31px;
-    background-color: #e8d5b5;
-    border: 2px inset #9e8a7e;
-    color: #5c3a3a;
+  /* Мелкие системные приколы (weirdcore) */
+  .glitch {
+    font-family: "Courier New", Courier, monospace;
     font-size: 10px;
-    font-weight: bold;
-    line-height: 31px;
-    margin: 0 5px;
-    text-align: center;
-    text-decoration: none;
-  }
-  
-  .badge:hover {
-    color: #a03c3c;
-    border-color: #5c3a3a;
+    color: #3b615e;
+    letter-spacing: -1px;
+    margin-top: 10px;
+    display: block;
   }
 
   /* Футер */
@@ -196,9 +181,10 @@
     text-align: center;
     padding: 15px;
     font-size: 11px;
-    border-top: 2px solid #2b1f1b;
-    background-color: #2b1f1b;
-    color: #9e8a7e;
+    border-top: 1px dashed #3d1a1a;
+    background-color: rgba(10, 6, 6, 0.9);
+    color: #6b5555;
+    font-family: "Courier New", Courier, monospace;
   }
 </style>
 </head>
@@ -208,7 +194,7 @@
   
   <div id="header">
     <h1>[ YOUR NAME / PLACEHOLDER ]</h1>
-    <p>Personal page &bull; est. 2004</p>
+    <p>// personal page // est. 2004 //</p>
   </div>
 
   <table class="layout" cellpadding="0" cellspacing="0" border="0">
@@ -227,6 +213,7 @@
               <li><a href="#links">Links</a></li>
               <li><a href="#guestbook">Guestbook</a></li>
             </ul>
+            <span class="glitch">ERR: SIGNAL_LOST</span>
           </div>
         </div>
 
@@ -288,18 +275,12 @@
               <li><a href="#">SoundCloud</a> - what I'm listening to / making</li>
             </ul>
             
-            <p style="margin-top: 15px; font-size: 11px; color: #5c3a3a;">Other cool sites:</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #8a7a7a;">Other cool sites:</p>
             <ul>
               <li><a href="#">Neocities</a> - The new home of the old web.</li>
               <li><a href="#">Straw.page</a> - Inspiration for this layout.</li>
             </ul>
           </div>
-        </div>
-
-        <div class="badges">
-          <a href="#" class="badge">BUTTON 88x31</a>
-          <a href="#" class="badge">BUTTON 88x31</a>
-          <a href="#" class="badge">BUTTON 88x31</a>
         </div>
 
       </td>
@@ -309,7 +290,7 @@
 
   <div id="footer">
     &copy; 2004 Your Name. Hosted on GitHub Pages.<br>
-    Best viewed in Internet Explorer 6.0 at 1024x768.
+    <span class="glitch">best viewed in a dark room.</span>
   </div>
 
 </div>
