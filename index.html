@@ -3,362 +3,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DESS // 1225</title>
+<title>LOSTGIRL.NET // 404</title>
 <style>
-  :root {
-    --face: #7E7C7C;
-    --highlight: #B6B4B4;
-    --light: #9A9898;
-    --shadow: #4C4A4A;
-    --dk-shadow: #1E1D1D;
-    --pressed: #686666;
-    --scroll: #6E6C6C;
-    --text: #000000;
-    --gray-text: #4C4A4A;
-    --active-title: #383A42;
-    --title-text: #E0E0E0;
-    --field: #9A9898;
-    --desktop: #08080A;
-  }
-
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--desktop);
-    font-family: "Tahoma", "MS Sans Serif", sans-serif;
-    font-size: 13px;
-    color: var(--text);
+    background-color: #7c858e;
+    /* Перспективный шахматный пол + туманное небо как на твоём рабочем столе */
+    background-image:
+      linear-gradient(to bottom, #9da5ad 0%, #6d747a 46%, transparent 46%),
+      repeating-conic-gradient(#111 0% 25%, #f2f2f2 0% 50%);
+    background-size: 100% 100%, 64px 64px;
+    background-position: 0 0, center bottom;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: #d8d8d8;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 32px 16px;
+    padding: 18px 12px 48px;
   }
 
-  /* Настоящая двойная 3D-фаска Win2000 */
-  .w2k-outset {
-    background: var(--face);
-    border: 1px solid;
-    border-color: var(--highlight) var(--dk-shadow) var(--dk-shadow) var(--highlight);
-    box-shadow: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--shadow);
-  }
-
-  .w2k-inset {
-    background: var(--field);
-    border: 1px solid;
-    border-color: var(--shadow) var(--highlight) var(--highlight) var(--shadow);
-    box-shadow: inset 1px 1px 0 var(--dk-shadow), inset -1px -1px 0 var(--light);
-  }
-
-  .window {
+  /* Внешнее окно в точных цветах Win2000 со 2-го скрина */
+  .w2k-frame {
     width: 100%;
-    max-width: 680px;
+    max-width: 620px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 12px rgba(0,0,0,0.45);
     padding: 3px;
   }
 
   .title-bar {
-    background: linear-gradient(90deg, var(--active-title), #4c4f59);
-    color: var(--title-text);
-    padding: 3px 5px;
+    background: linear-gradient(90deg, #0a246a, #a6caf0);
+    color: #ffffff;
+    font-family: "Tahoma", sans-serif;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 3px 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-weight: bold;
-    font-size: 12px;
-    letter-spacing: 0.3px;
   }
-
-  .title-left { display: flex; align-items: center; gap: 6px; }
 
   .win-btns { display: flex; gap: 2px; }
-  .win-btn {
-    width: 18px;
-    height: 16px;
-    background: var(--face);
+  .win-btns span {
+    background: #c0c0c0;
+    color: #000;
     border: 1px solid;
-    border-color: var(--highlight) var(--dk-shadow) var(--dk-shadow) var(--highlight);
-    box-shadow: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--shadow);
-    color: var(--text);
-    font-family: monospace;
-    font-size: 11px;
-    line-height: 12px;
+    border-color: #fff #404040 #404040 #fff;
+    width: 15px; height: 14px;
+    font-size: 10px;
+    line-height: 11px;
     text-align: center;
-    cursor: pointer;
-    padding: 0;
-  }
-  .win-btn:active {
-    border-color: var(--dk-shadow) var(--highlight) var(--highlight) var(--dk-shadow);
-    box-shadow: inset 1px 1px 0 var(--shadow);
   }
 
-  .menu-bar {
+  /* Адресная строка как на 1-м скрине */
+  .addr-bar {
+    background: #c0c0c0;
+    border-bottom: 1px solid #808080;
+    padding: 4px 6px;
     display: flex;
-    gap: 14px;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--shadow);
-    box-shadow: 0 1px 0 var(--highlight);
-    font-size: 12px;
-  }
-  .menu-bar span.disabled { color: var(--gray-text); }
-
-  .content { padding: 14px; }
-
-  .profile-row {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    margin-bottom: 14px;
-  }
-
-  .avatar-frame {
-    width: 136px;
-    height: 136px;
-    padding: 2px;
-    flex-shrink: 0;
-  }
-  .avatar-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: contrast(1.05) saturate(0.85);
-  }
-
-  .meta { flex: 1; }
-  .meta h1 { margin: 0 0 6px; font-size: 20px; }
-  .badge {
-    display: inline-block;
-    background: var(--active-title);
-    color: var(--title-text);
-    padding: 2px 7px;
-    font-family: "Courier New", monospace;
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-  .meta-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    line-height: 1.6;
-  }
-
-  .field-box {
-    padding: 12px;
-    font-family: "Courier New", monospace;
-    font-size: 13px;
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .group-box {
-    border: 1px solid var(--shadow);
-    box-shadow: 1px 1px 0 var(--highlight), inset 1px 1px 0 var(--highlight);
-    padding: 12px 10px 10px;
-    position: relative;
-  }
-  .group-title {
-    position: absolute;
-    top: -8px;
-    left: 8px;
-    background: var(--face);
-    padding: 0 4px;
-    font-size: 12px;
-  }
-
-  .links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .btn {
-    background: var(--face);
-    border: 1px solid;
-    border-color: var(--highlight) var(--dk-shadow) var(--dk-shadow) var(--highlight);
-    box-shadow: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--shadow);
-    padding: 5px 12px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 12px;
-    cursor: pointer;
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-  }
-  .btn:active, .btn.pressed {
-    background: var(--pressed);
-    border-color: var(--dk-shadow) var(--highlight) var(--highlight) var(--dk-shadow);
-    box-shadow: inset 1px 1px 0 var(--shadow);
-  }
-
-  .player-row {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .track-display {
-    padding: 6px 8px;
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    padding: 8px;
-  }
-  .gallery img {
-    width: 100%;
-    height: 115px;
-    object-fit: cover;
-    display: block;
-    border: 1px solid var(--dk-shadow);
-    filter: saturate(0.85);
-  }
-  .gallery img:hover { filter: none; }
-
-  .status-bar {
-    display: flex;
-    gap: 3px;
-    padding: 3px 2px 0;
+    color: #000;
+    font-family: "Tahoma", sans-serif;
     font-size: 11px;
   }
-  .status-pane {
-    padding: 2px 6px;
-    border: 1px solid;
-    border-color: var(--shadow) var(--highlight) var(--highlight) var(--shadow);
+  .addr-input {
     flex: 1;
+    background: #ffffff;
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+    padding: 2px 6px;
+    color: #000;
+    font-family: "Courier New", monospace;
   }
-  .status-pane.small { flex: 0 0 90px; text-align: right; }
 
-  @media (max-width: 600px) {
-    .profile-row { flex-direction: column; }
-    .grid-2 { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
+  /* Чёрное полотно Straw.Page внутри */
+  .canvas {
+    background: #050505;
+    border: 2px inset #808080;
+    position: relative;
+  }
+
+  /* Верхний блок 404 + FIND ME */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    border-bottom: 2px solid #2a2a2a;
+    background: #c5ded3;
+    color: #0a1410;
+  }
+
+  .hero-left {
+    padding: 12px;
+    border-right: 1px solid #7d968c;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .err-title {
+    font-family: "Tahoma", sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Слот под главный арт с уголками-рамками как на 1-м скрине */
+  .art-slot {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #111;
+    margin-top: 10px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .art-slot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .art-slot::before, .art-slot::after {
+    content: "";
+    position: absolute;
+    width: 14px; height: 14px;
+    border: 4px solid #2b453b;
+    pointer-events: none;
+  }
+  .art-slot::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .art-slot::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+  }
+  .not-found-bar {
+    background: #e6f2ed;
+    border-bottom: 1px solid #7d968c;
+    padding: 4px 8px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .find-me-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .find-me {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: 36px;
+    color: #080808;
+    transform: rotate(-14deg);
+    letter-spacing: 2px;
+  }
+
+  /* Интро-полоса под шапкой */
+  .intro-strip {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    border-bottom: 1px solid #262626;
+  }
+  .intro-text {
+    grid-column: 2;
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #9eaba5;
+    text-transform: uppercase;
+  }
+
+  /* Основная 2-колоночная сетка */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    border-bottom: 1px solid #262626;
+  }
+
+  .col-left {
+    border-right: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .col-block { padding: 14px; }
+
+  .sec-head {
+    color: #98b5a8;
+    text-decoration: underline;
+    font-size: 12px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .col-left p, .col-right p {
+    margin: 0 0 10px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #8a9490;
+    text-transform: uppercase;
+  }
+
+  .bottom-art {
+    background: #ffffff;
+    border-top: 1px solid #262626;
+    height: 150px;
+    overflow: hidden;
+  }
+  .bottom-art img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .col-right { padding: 14px; }
+  .col-right .sec-head { text-align: right; }
+
+  /* Сетка кнопок 2x2 как на 1-м скрине */
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+    padding: 22px 32px;
+  }
+  .retro-link {
+    border: 1px solid #7d8c85;
+    background: #0a0a0a;
+    color: #98b5a8;
+    text-align: center;
+    padding: 7px 10px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.15s;
+  }
+  .retro-link:hover {
+    background: #0a246a;
+    color: #ffffff;
+    border-color: #a6caf0;
+  }
+
+  /* Нижняя бегущая полоса FIND HER */
+  .bottom-ticker {
+    border-top: 1px solid #262626;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    color: #6b7872;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  /* Панель задач Win2000 внизу страницы */
+  .taskbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 26px;
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    font-family: "Tahoma", sans-serif;
+    font-size: 11px;
+    color: #000;
+    z-index: 50;
+  }
+  .start-btn {
+    border: 1px solid;
+    border-color: #fff #404040 #404040 #fff;
+    padding: 1px 6px;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .task-tab {
+    border: 1px solid;
+    border-color: #404040 #fff #fff #404040;
+    background: #dfdfdf;
+    padding: 1px 10px;
+  }
+  .tray {
+    margin-left: auto;
+    border: 1px inset #808080;
+    padding: 1px 8px;
+  }
+
+  @media (max-width: 560px) {
+    .hero, .intro-strip, .columns { grid-template-columns: 1fr; }
+    .intro-text { grid-column: 1; }
+    .col-left { border-right: 0; border-bottom: 1px solid #262626; }
+    .btn-grid { padding: 16px; }
   }
 </style>
 </head>
 <body>
 
-<div class="window w2k-outset">
-  <!-- Заголовок окна Win2000 -->
+<div class="w2k-frame">
+  <!-- Заголовок окна со 2-го скрина -->
   <div class="title-bar">
-    <div class="title-left">
-      <!-- Приглушённая иконка папки в твоей палитре -->
-      <svg width="16" height="14" viewBox="0 0 16 14">
-        <path d="M1 2h5l1.5 2H15v9H1z" fill="#B8B5AC" stroke="#1E1D1D"/>
-        <path d="M2 5h12v7H2z" fill="#D6D3CB"/>
-        <path d="M2 12h12" stroke="#8E8B82"/>
-      </svg>
-      <span>C:\USERS\DESS\PROFILE.HTM</span>
-    </div>
-    <div class="win-btns">
-      <button class="win-btn" title="Minimize">_</button>
-      <button class="win-btn" title="Maximize">□</button>
-      <button class="win-btn" title="Close">×</button>
-    </div>
+    <span>LOSTGIRL.NET - Microsoft Internet Explorer</span>
+    <div class="win-btns"><span>_</span><span>□</span><span>×</span></div>
   </div>
 
-  <!-- Меню -->
-  <div class="menu-bar">
-    <span><u>F</u>ile</span>
-    <span><u>E</u>dit</span>
-    <span><u>V</u>iew</span>
-    <span class="disabled"><u>H</u>istory</span>
+  <!-- Адресная строка -->
+  <div class="addr-bar">
+    <span>Address</span>
+    <div class="addr-input">http://lostgirl.net</div>
   </div>
 
-  <div class="content">
-    <!-- Шапка профиля -->
-    <div class="profile-row">
-      <div class="avatar-frame w2k-inset">
-        <!-- Замени на свой аватар -->
-        <img src="https://placehold.co" alt="avatar">
-      </div>
-      <div class="meta">
-        <h1>DECEMBER // DESS</h1>
-        <div class="badge">STATUS: OFFLINE [12/25]</div>
-        <ul class="meta-list">
-          <li><b>location:</b> hometown / shelter</li>
-          <li><b>gear:</b> red guitar, aluminum bat, worn flannel</li>
-          <li><b>memory:</b> corrupted sector (0x1225)</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Текстовое поле -->
-    <div class="field-box w2k-inset">
-      do not stand by my grave and cry.<br>
-      i am not there. i did not die.<br><br>
-      left this page running before the signal dropped. no updates since december.
-    </div>
-
-    <!-- Блоки ссылок и плеера -->
-    <div class="grid-2">
-      <div class="group-box">
-        <span class="group-title">Links</span>
-        <div class="links">
-          <a href="#" class="btn">telegram</a>
-          <a href="#" class="btn">discord</a>
-          <a href="#" class="btn">last.fm</a>
-          <a href="#" class="btn">pinterest</a>
+  <!-- Чёрное полотно Straw.Page -->
+  <div class="canvas">
+    <!-- Шапка 404 + FIND ME -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="err-title">HTTP 404 - NOT FOUND</div>
+        <div class="art-slot">
+          <!-- Вставь сюда свой главный арт -->
+          <img src="https://placehold.co" alt="main art">
         </div>
       </div>
-
-      <div class="group-box">
-        <span class="group-title">Audio_01</span>
-        <div class="player-row">
-          <div class="track-display w2k-inset" id="track">01. lost_girl.wav [02:25]</div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" id="playBtn" onclick="togglePlay()">▶ Play</button>
-            <button class="btn" onclick="nextTrack()">⏭ Next</button>
-          </div>
+      <div class="hero-right">
+        <div class="not-found-bar">
+          <span>not be found</span>
+          <span>The page cannot be found 🔍</span>
+        </div>
+        <div class="find-me-box">
+          <div class="find-me">FIND ME</div>
         </div>
       </div>
     </div>
 
-    <!-- Галерея -->
-    <div class="group-box">
-      <span class="group-title">Archive_Images</span>
-      <div class="gallery w2k-inset" style="margin-top:4px;">
-        <img src="https://placehold.co" alt="01">
-        <img src="https://placehold.co" alt="02">
-        <img src="https://placehold.co" alt="03">
-        <img src="https://placehold.co" alt="04">
+    <!-- Интро-блок -->
+    <div class="intro-strip">
+      <div class="intro-text">
+        HELLO!!! I'M DESS, AKA DECEMBER.. WRITE YOUR SHORT INTRO HERE. A SMALL ARCHIVE LEFT BEHIND IN THE STATIC.
       </div>
     </div>
-  </div>
 
-  <!-- Строка состояния Win2000 -->
-  <div class="status-bar">
-    <div class="status-pane">Done (archived cache)</div>
-    <div class="status-pane small">12:25 PM</div>
+    <!-- Две колонки как на 1-м скрине -->
+    <div class="columns">
+      <div class="col-left">
+        <div class="col-block">
+          <div class="sec-head">SPECIAL INTEREST</div>
+          <p>I LOVE RPG TYPE GAMES &amp; LATE NIGHT STATIC.</p>
+          <p>GUITARIST / NOISE MAKER.</p>
+          <p>HAVE A LOT OF MUSIC I CAN HYPERFIXATE ON FOR HOURS.</p>
+        </div>
+        <div class="bottom-art">
+          <!-- Вставь сюда второй арт -->
+          <img src="https://placehold.co" alt="second art">
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="sec-head">DO NOT APPROACH</div>
+        <p>WRITE YOUR DNI / BOUNDARIES HERE. KEEP IT SHORT AND CLEAR FOR VISITORS.</p>
+        <br>
+        <div class="sec-head">EXTRA THINGS TO NOTE</div>
+        <p>STATUS: LOST SIGNAL [12/25].</p>
+        <p>RED GUITAR, ALUMINUM BAT, WORN FLANNEL. SOME MEMORIES ARE MISSING FROM THIS DRIVE.</p>
+      </div>
+    </div>
+
+    <!-- Сетка кнопок 2x2 -->
+    <div class="btn-grid">
+      <a href="#" class="retro-link">TWITTER!</a>
+      <a href="#" class="retro-link">STEAM!</a>
+      <a href="#" class="retro-link">YOUTUBE!</a>
+      <a href="#" class="retro-link">SOUNDCLOUD!</a>
+    </div>
+
+    <!-- Нижняя полоса -->
+    <div class="bottom-ticker">
+      <span>FIND HER</span>
+      <span>FIND HER</span>
+      <span>FIND HER</span>
+      <span>FIND HER</span>
+    </div>
   </div>
 </div>
 
-<script>
-  const tracks = [
-    "01. lost_girl.wav [02:25]",
-    "02. helena_demo.mp3 [03:22]",
-    "03. static_tape.ogg [??:??]"
-  ];
-  let idx = 0, playing = false;
-
-  function togglePlay() {
-    playing = !playing;
-    const btn = document.getElementById("playBtn");
-    btn.textContent = playing ? "❚❚ Pause" : "▶ Play";
-    btn.classList.toggle("pressed", playing);
-  }
-
-  function nextTrack() {
-    idx = (idx + 1) % tracks.length;
-    document.getElementById("track").textContent = tracks[idx];
-  }
-</script>
+<!-- Нижняя панель задач как на 2-м скрине -->
+<div class="taskbar">
+  <div class="start-btn">❖ Start</div>
+  <div class="task-tab">LOSTGIRL.NET</div>
+  <div class="tray">12:25 PM</div>
+</div>
 
 </body>
 </html>
