@@ -1,204 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DESS_ARCHIVE // 1225.exe</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1225 // archive</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #120909 radial-gradient(circle, #2a0d0d 0%, #090505 100%);
+    font-family: "Tahoma", "Courier New", monospace;
+    font-size: 12px;
+    color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+  }
+  .win {
+    width: 100%;
+    max-width: 460px;
+    background: #d4d0c8;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+  }
+  .bar {
+    background: linear-gradient(90deg, #3b0808, #751a1a);
+    color: #fff;
+    padding: 4px 6px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+  }
+  .body { padding: 12px; }
+  .top { display: flex; gap: 12px; margin-bottom: 10px; }
+  .pfp {
+    width: 96px; height: 96px;
+    border: 2px inset #808080;
+    background: #000;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(0.85);
+  }
+  .info h1 { margin: 0 0 4px; font-size: 16px; letter-spacing: 1px; }
+  .tag {
+    display: inline-block;
+    background: #2b0808;
+    color: #d99;
+    padding: 2px 5px;
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .box {
+    background: #fff;
+    border: 2px inset #808080;
+    padding: 8px;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .faded { color: #777; font-size: 11px; }
+  .player {
+    background: #0c120c;
+    color: #6f6;
+    border: 2px inset #808080;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: "Courier New", monospace;
+  }
+  .btn {
+    background: #d4d0c8;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    display: inline-block;
+  }
+  .btn:active { border-color: #404040 #fff #fff #404040; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .gallery img {
+    width: 100%; height: 80px;
+    object-fit: cover;
+    border: 2px inset #808080;
+    filter: grayscale(0.25) contrast(1.1);
+    transition: 0.2s;
+  }
+  .gallery img:hover { filter: none; }
+  .foot {
+    border-top: 1px solid #808080;
+    padding: 4px 8px;
+    font-size: 10px;
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
 </head>
 <body>
-    <!-- CRT monitor scanlines -->
-    <div class="crt-overlay"></div>
-    <div class="noise-bg"></div>
 
-    <!-- Background Weirdcore whispers -->
-    <div class="bg-whispers">
-        <span>can you hear me?</span>
-        <span>1225</span>
-        <span>do not stand by my grave and cry</span>
-        <span>i am not there. i did not die.</span>
-        <span>FIND_HER.MP3</span>
-        <span>it's so dark in here...</span>
+<div class="win">
+  <div class="bar">
+    <span>C:\USERS\DESS\INDEX.HTM</span>
+    <span>[12:25]</span>
+  </div>
+
+  <div class="body">
+    <div class="top">
+      <!-- Замени ссылку на свой арт -->
+      <img src="https://placehold.co" alt="avatar" class="pfp">
+      <div class="info">
+        <h1>DECEMBER // DESS</h1>
+        <div class="tag">LAST SEEN: 12/25/200X</div>
+        <div>she/her • hometown • lost signal</div>
+        <div class="faded" style="margin-top:4px;">"do not stand by my grave and cry."</div>
+      </div>
     </div>
 
-    <!-- Desktop Icons -->
-    <main class="desktop">
-        <div class="desktop-icons">
-            <div class="icon" onclick="openWindow('win-profile')">
-                <div class="icon-img">🦌</div>
-                <span>dess_info.txt</span>
-            </div>
-            <div class="icon" onclick="openWindow('win-music')">
-                <div class="icon-img">🎸</div>
-                <span>find_her.mp3</span>
-            </div>
-            <div class="icon" onclick="openWindow('win-memories')">
-                <div class="icon-img">📁</div>
-                <span>Memories</span>
-            </div>
-            <div class="icon" onclick="openWindow('win-guestbook')">
-                <div class="icon-img">📝</div>
-                <span>Guestbook_04</span>
-            </div>
-            <div class="icon glitch-icon" onclick="triggerGlitch()">
-                <div class="icon-img">👁️</div>
-                <span>SHELTER_1225</span>
-            </div>
-        </div>
-
-        <!-- WINDOW 1: Profile (Main) -->
-        <div class="win2k-window" id="win-profile" style="top: 40px; left: 120px; width: 420px;">
-            <div class="title-bar" onmousedown="dragStart(event, 'win-profile')">
-                <div class="title-bar-text">📄 dess_info.txt - Notepad</div>
-                <div class="title-bar-controls">
-                    <button onclick="closeWindow('win-profile')">X</button>
-                </div>
-            </div>
-            <div class="menu-bar">
-                <span>File</span> <span>Edit</span> <span>Search</span> <span>Help</span>
-            </div>
-            <div class="window-body">
-                <div class="profile-header">
-                    <div class="avatar-box">
-                        <!-- Replace src with your art -->
-                        <img src="https://placehold.co" alt="Dess Avatar" id="avatar-img">
-                        <div class="status-badge">STATUS: MISSING</div>
-                    </div>
-                    <div class="profile-stats">
-                        <p><b>Name:</b> December "Dess" Holiday</p>
-                        <p><b>Location:</b> Hometown / [NO DATA]</p>
-                        <p><b>Inventory:</b> Red guitar, aluminum bat, Azzy's jacket</p>
-                        <p><b>Listening to:</b> My Chemical Romance, garage rock</p>
-                    </div>
-                </div>
-                <hr class="win-hr">
-                <div class="notepad-text">
-                    <p>> Last login: <b>12/25/200X [00:00:00]</b></p>
-                    <p>hey. if u found this page, i guess the old geocities mirror hasn't died yet.</p>
-                    <p>azzy, kris and i were jamming in the garage again. mom's still mad about my grades, and noelle is scared of her own shadow...</p>
-                    <p class="corrupted-text" data-text="THEY WENT TO THE BUNKER IN THE WOODS. I HAVE TO WATCH OUT FOR HER.">THEY WENT TO THE BUNKER IN THE WOODS. I HAVE TO WATCH OUT FOR HER.</p>
-                </div>
-            </div>
-            <div class="status-bar">
-                <span>Ln 1, Col 1225</span>
-                <span>ASCII</span>
-            </div>
-        </div>
-
-        <!-- WINDOW 2: Win2000 CD Player -->
-        <div class="win2k-window" id="win-music" style="top: 110px; left: 570px; width: 320px;">
-            <div class="title-bar" onmousedown="dragStart(event, 'win-music')">
-                <div class="title-bar-text">💿 CD Player - Lost_Girl.wav</div>
-                <div class="title-bar-controls">
-                    <button onclick="closeWindow('win-music')">X</button>
-                </div>
-            </div>
-            <div class="window-body">
-                <div class="cd-player-display">
-                    <div class="cd-led" id="track-time">[01] 02:25 - FIND_HER.MP3</div>
-                    <div class="cd-sub">Artist: Dess_Band_Demo</div>
-                </div>
-                <div class="cd-controls">
-                    <button onclick="togglePlay()" id="play-btn">▶ Play</button>
-                    <button onclick="stopTrack()">■ Stop</button>
-                    <button onclick="nextTrack()">⏭ Next</button>
-                </div>
-                <div class="lyrics-box" id="lyrics-box">
-                    ♪ <i>When you have a bat...</i><br>
-                    ♪ <i>...everything looks like a ball.</i><br>
-                    <span class="faded-memory">(Smell of cinnamon on an old sweater. Tears wiped away with a sleeve.)</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- WINDOW 3: Lost Memories -->
-        <div class="win2k-window" id="win-memories" style="top: 320px; left: 160px; width: 390px;">
-            <div class="title-bar" onmousedown="dragStart(event, 'win-memories')">
-                <div class="title-bar-text">📂 C:\ARCHIVE\LOST_MEMORIES\</div>
-                <div class="title-bar-controls">
-                    <button onclick="closeWindow('win-memories')">X</button>
-                </div>
-            </div>
-            <div class="window-body">
-                <p class="sys-warn">⚠ Warning: Some disk sectors are corrupted.</p>
-                <div class="memory-grid">
-                    <div class="memory-card" onclick="showMemory(0)">
-                        <div class="mem-thumb">🎸</div>
-                        <span>guitar_tab.jpg</span>
-                    </div>
-                    <div class="memory-card" onclick="showMemory(1)">
-                        <div class="mem-thumb">❄️</div>
-                        <span>december_bee.dat</span>
-                    </div>
-                    <div class="memory-card" onclick="showMemory(2)">
-                        <div class="mem-thumb">🌲</div>
-                        <span>bunker_door.err</span>
-                    </div>
-                </div>
-                <div class="memory-viewer" id="memory-viewer">
-                    Select a file to recover memory fragment...
-                </div>
-            </div>
-        </div>
-
-        <!-- WINDOW 4: Abandoned Guestbook -->
-        <div class="win2k-window" id="win-guestbook" style="top: 310px; left: 580px; width: 330px; display: none;">
-            <div class="title-bar" onmousedown="dragStart(event, 'win-guestbook')">
-                <div class="title-bar-text">🌐 Guestbook_200X.htm</div>
-                <div class="title-bar-controls">
-                    <button onclick="closeWindow('win-guestbook')">X</button>
-                </div>
-            </div>
-            <div class="window-body">
-                <div class="guestbook-entries" id="gb-entries">
-                    <div class="gb-post">
-                        <b>Asriel_D:</b> u left ur guitar pick in my room again, swing by tomorrow?
-                    </div>
-                    <div class="gb-post">
-                        <b>Noelle_H:</b> Dess, where are you? Mom is asking... please reply.
-                    </div>
-                    <div class="gb-post corrupted-post">
-                        <b>???:</b> <span class="blur-text">it's here. in the dark.</span>
-                    </div>
-                </div>
-                <div class="gb-form">
-                    <input type="text" id="gb-input" placeholder="Leave a trace in the void...">
-                    <button onclick="addGuestbookPost()">Sign</button>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Windows 2000 Taskbar -->
-    <footer class="taskbar">
-        <button class="start-btn" onclick="toggleStartMenu()">
-            <span class="win-logo">❖</span> <b>Start</b>
-        </button>
-        <div class="taskbar-divider"></div>
-        <div class="taskbar-items">
-            <button class="task-tab" onclick="openWindow('win-profile')">📄 dess_info.txt</button>
-            <button class="task-tab" onclick="openWindow('win-music')">💿 CD Player</button>
-            <button class="task-tab" onclick="openWindow('win-memories')">📂 Memories</button>
-        </div>
-        <div class="system-tray">
-            <span title="Disconnected">🔌</span>
-            <span id="clock">12:25</span>
-        </div>
-    </footer>
-
-    <!-- Start Menu -->
-    <div class="start-menu" id="start-menu">
-        <div class="start-sidebar"><span>WINDOWS <b>2000</b></span></div>
-        <div class="start-list">
-            <div onclick="openWindow('win-profile')">📄 Profile.txt</div>
-            <div onclick="openWindow('win-music')">💿 Player (Lost Girl)</div>
-            <div onclick="openWindow('win-memories')">📂 Memory Archive</div>
-            <div onclick="openWindow('win-guestbook')">📝 Guestbook</div>
-            <hr>
-            <div onclick="triggerGlitch()" style="color: #8b0000;">⚠️ DO NOT OPEN</div>
-        </div>
+    <div class="box">
+      <b>about_me.txt</b><br>
+      red guitar, aluminum bat, old flannel, static noise.<br>
+      <span class="faded">some memories are missing from this drive. i don't remember how long i've been offline.</span>
     </div>
 
-    <script src="script.js"></script>
+    <div class="player">
+      <span id="track">▶ LOST_GIRL.WAV [02:25]</span>
+      <button class="btn" onclick="switchTrack()">NEXT</button>
+    </div>
+
+    <!-- Кнопки-ссылки как на straw.page -->
+    <div class="links">
+      <a href="#" class="btn">TWITTER / X</a>
+      <a href="#" class="btn">TELEGRAM</a>
+      <a href="#" class="btn">LAST.FM</a>
+      <a href="#" class="btn">SPOTIFY</a>
+    </div>
+
+    <!-- Мини-галерея под твои арты -->
+    <div class="gallery">
+      <img src="https://placehold.co" alt="art1">
+      <img src="https://placehold.co" alt="art2">
+      <img src="https://placehold.co" alt="art3">
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>FIND_HER // NO CARRIER</span>
+    <span>WIN2K_UI</span>
+  </div>
+</div>
+
+<script>
+  const tracks = [
+    "▶ LOST_GIRL.WAV [02:25]",
+    "▶ HELENA_DEMO.MP3 [03:22]",
+    "▶ STATIC_1225.OGG [??:??]"
+  ];
+  let i = 0;
+  function switchTrack() {
+    i = (i + 1) % tracks.length;
+    document.getElementById("track").textContent = tracks[i];
+  }
+</script>
+
 </body>
 </html>
