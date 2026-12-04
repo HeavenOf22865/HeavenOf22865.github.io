@@ -2,70 +2,66 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>~*~ Home Page ~*~</title>
+<title>My Personal Page</title>
 <style type="text/css">
-  /* Базовые настройки */
+  /* Базовые стили (возвращаем классику) */
   body {
-    /* Обои рабочего стола */
     background-image: url('background.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
-    background-color: #0d0a09;
-    font-family: "Times New Roman", Times, serif; /* Классический шрифт для текста */
-    font-size: 14px;
-    color: #d4c4b7; /* Бледно-кремовый цвет текста */
+    background-color: #0d0a09; /* Темный фон на случай если картинка не прогрузится */
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 12px;
+    color: #d4c4b7; /* Бледно-кремовый текст */
     margin: 0;
-    padding: 40px 10px;
-    text-align: center;
+    padding: 30px 10px;
+    text-align: center; 
   }
 
-  /* Ссылки */
+  /* Классические ссылки в цветах Десс */
   a {
     color: #c75d5d; /* Ржаво-красный */
     text-decoration: underline;
   }
   
   a:hover {
-    color: #e8a87c; /* Бледно-оранжевый при наведении */
+    color: #e8a87c; /* Бледно-оранжевый */
     text-decoration: none;
   }
 
-  /* Главный контейнер сайта */
+  /* Главный контейнер */
   #container {
     width: 850px;
     margin: 0 auto;
     text-align: left;
-    /* Подложка самого сайта */
     background-image: url('background2.jpg');
     background-repeat: repeat;
     border: 2px solid #3e2f2a; /* Темно-коричневая рамка */
-    box-shadow: 0 0 30px rgba(0,0,0,0.9); /* Тень, чтобы выделить на фоне леса */
+    box-shadow: 0 0 20px rgba(0,0,0,0.8); /* Легкая тень для отделения от леса */
   }
 
   /* Шапка */
   #header {
-    padding: 25px 20px;
+    padding: 20px;
     text-align: center;
-    border-bottom: 1px dashed #6e554b; /* Пунктирная линия для вебкора */
-    background-color: rgba(15, 10, 8, 0.85); /* Полупрозрачный темный фон */
+    border-bottom: 2px solid #3e2f2a;
+    background-color: #1a1412; /* Глухой темно-коричневый фон */
   }
 
   #header h1 {
-    font-family: "Courier New", Courier, monospace; /* Шрифт печатной машинки */
+    font-family: "Times New Roman", Times, serif; /* Старый добрый шрифт заголовков */
     font-size: 26px;
     font-weight: bold;
     margin: 0 0 5px 0;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     color: #e8d5b5;
-    text-transform: uppercase;
   }
 
   #header p {
     margin: 0;
-    font-size: 12px;
+    font-size: 11px;
     color: #8a7a6e;
-    font-family: "Courier New", Courier, monospace;
   }
 
   /* Табличная верстка */
@@ -78,42 +74,41 @@
   td.sidebar {
     width: 190px;
     vertical-align: top;
-    padding: 15px;
-    border-right: 1px dashed #6e554b;
-    background-color: rgba(15, 10, 8, 0.85); /* Темная полупрозрачная подложка */
+    padding: 10px;
+    border-right: 1px solid #3e2f2a;
+    background-color: #14100e; /* Темная подложка */
   }
 
   /* Центральная колонка */
   td.main-content {
     vertical-align: top;
     padding: 15px;
-    background-color: rgba(20, 15, 12, 0.7); /* Чуть светлее сайдбара */
+    background-color: #1a1412; /* Чуть светлее сайдбара */
   }
 
   /* Блоки-коробочки */
   .box {
-    border: 1px dotted #5a453b; /* Точечная рамка (weirdcore) */
-    background-color: rgba(10, 8, 6, 0.85); /* Почти черный фон для читаемости */
-    margin-bottom: 20px;
+    border: 1px solid #3e2f2a;
+    background-color: #110e0c;
+    margin-bottom: 15px;
   }
 
   .box-title {
-    background-color: #4a2e2e; /* Темно-бордовый */
-    border-bottom: 1px dotted #5a453b;
-    color: #c9a792;
+    background-color: #4a2e2e; /* Темно-бордовый, как куртка */
+    border-bottom: 1px solid #3e2f2a;
+    color: #e8d5b5;
     font-weight: bold;
     padding: 5px 10px;
-    font-size: 12px;
-    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
   }
 
   .box-content {
-    padding: 15px;
-    font-size: 13px;
+    padding: 10px;
+    font-size: 12px;
     line-height: 1.6;
-    color: #b8a89a;
+    color: #c9b8a9;
   }
 
   /* Списки в меню */
@@ -124,69 +119,55 @@
   }
 
   ul.nav-list li {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   ul.nav-list li a {
     text-decoration: none;
     display: block;
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-    color: #a88176;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
   }
 
   ul.nav-list li a:before {
-    content: "> "; /* Классическая стрелочка */
-    color: #556b52; /* Болотно-зеленый акцент (рога) */
+    content: "» ";
+    color: #556b52; /* Болотно-зеленый акцент (цвет рогов) */
   }
 
   ul.nav-list li a:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #e8d5b5;
+    background-color: #2a1e1a; /* Подсветка при наведении */
   }
 
   /* Контент */
   .box-content h2 {
     font-family: "Times New Roman", Times, serif;
     font-size: 18px;
-    margin: 0 0 15px 0;
+    margin: 0 0 10px 0;
     border-bottom: 1px dashed #4a2e2e;
-    padding-bottom: 5px;
-    color: #c75d5d;
+    padding-bottom: 3px;
+    color: #c75d5d; /* Ржаво-красный */
   }
 
   .box-content p {
-    margin: 0 0 15px 0;
+    margin: 0 0 10px 0;
   }
 
   .box-content ul {
-    margin: 0 0 15px 0;
-    padding-left: 25px;
-    color: #b8a89a;
+    margin: 0 0 10px 0;
+    padding-left: 20px;
   }
 
   .box-content ul li {
-    margin-bottom: 8px;
+    margin-bottom: 5px;
   }
 
   .box-content ul li b {
     color: #e8d5b5;
   }
 
-  /* Специфичные элементы weirdcore */
-  .glitch-text {
-    font-family: "Courier New", Courier, monospace;
-    color: #556b52;
-    font-size: 11px;
-    letter-spacing: -1px;
-  }
-
   /* Кнопки 88x31 */
   .badges {
     text-align: center;
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 1px dashed #4a2e2e;
+    margin-top: 15px;
   }
 
   .badge {
@@ -194,31 +175,30 @@
     width: 88px;
     height: 31px;
     background-color: #1a1412;
-    border: 1px solid #4a2e2e;
-    color: #6e554b;
-    font-size: 10px;
-    font-family: "Courier New", Courier, monospace;
+    border: 2px inset #3e2f2a; /* Классический вдавленный эффект */
+    color: #8a7a6e;
+    font-size: 9px;
     font-weight: bold;
     line-height: 31px;
     margin: 0 5px;
     text-align: center;
     text-decoration: none;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
   }
   
   .badge:hover {
     color: #c75d5d;
-    border-color: #c75d5d;
+    border-color: #4a2e2e;
   }
 
   /* Футер */
   #footer {
     text-align: center;
-    padding: 20px;
+    padding: 15px;
     font-size: 11px;
-    border-top: 1px dashed #6e554b;
-    background-color: rgba(10, 8, 6, 0.9);
-    color: #6e554b;
-    font-family: "Courier New", Courier, monospace;
+    border-top: 2px solid #3e2f2a;
+    background-color: #1a1412;
+    color: #8a7a6e;
   }
 </style>
 </head>
@@ -227,8 +207,8 @@
 <div id="container">
   
   <div id="header">
-    <h1>Dess Holiday</h1>
-    <p>// personal archive // last updated: ?? //</p>
+    <h1>[ YOUR NAME / PLACEHOLDER ]</h1>
+    <p>Personal page &bull; est. 2004</p>
   </div>
 
   <table class="layout" cellpadding="0" cellspacing="0" border="0">
@@ -237,38 +217,29 @@
       <!-- ЛЕВАЯ КОЛОНКА -->
       <td class="sidebar">
         
-        <div class="box" style="border: none; background: transparent; margin-bottom: 10px;">
-          <span class="glitch-text">ERR_0x00FF: MEMORY LEAK</span>
-        </div>
-
         <div class="box">
-          <div class="box-title">Directory</div>
-          <div class="box-content" style="padding: 10px;">
+          <div class="box-title">Navigation</div>
+          <div class="box-content" style="padding: 8px;">
             <ul class="nav-list">
               <li><a href="#about">About Me</a></li>
               <li><a href="#interests">Interests</a></li>
-              <li><a href="#projects">Things</a></li>
+              <li><a href="#projects">Projects</a></li>
               <li><a href="#links">Links</a></li>
               <li><a href="#guestbook">Guestbook</a></li>
             </ul>
           </div>
         </div>
 
+        <!-- Заменил Contact на Links -->
         <div class="box">
           <div class="box-title">Links</div>
-          <div class="box-content" style="padding: 10px;">
+          <div class="box-content" style="padding: 8px;">
             <ul class="nav-list">
               <li><a href="#">YouTube</a></li>
               <li><a href="#">Steam</a></li>
               <li><a href="#">SoundCloud</a></li>
             </ul>
           </div>
-        </div>
-
-        <div class="box" style="border: none; background: transparent; margin-top: 30px;">
-          <center>
-             <span class="glitch-text">[ SIGNAL LOST ]</span>
-          </center>
         </div>
 
       </td>
@@ -279,9 +250,8 @@
         <div class="box">
           <div class="box-title">About Me</div>
           <div class="box-content" id="about">
-            <h2>Hello, is this thing on?</h2>
-            <p>Welcome to my corner of the internet. I'm a placeholder text, currently residing in a digital void. I enjoy long walks on the beach and fixing broken HTML code from 2003.</p>
-            <p>This page is a work in progress. I will be updating it with more information about myself, my hobbies, and whatever else I find interesting. Or maybe I won't. Who knows.</p>
+            <p>Hello and welcome to my corner of the internet. I am a placeholder text, currently residing in a digital void. I enjoy long walks on the beach and fixing broken HTML code from 2003.</p>
+            <p>This page is a work in progress. I will be updating it with more information about myself, my hobbies, and whatever else I find interesting.</p>
           </div>
         </div>
 
@@ -299,12 +269,12 @@
         </div>
 
         <div class="box">
-          <div class="box-title">Things</div>
+          <div class="box-title">Projects</div>
           <div class="box-content" id="projects">
-            <p>Things I am working on / have abandoned:</p>
+            <p>Things I am working on:</p>
             <ul>
               <li><b>[Project Name 1]:</b> Short description of what this is and why I made it.</li>
-              <li><b>[Project Name 2]:</b> Another placeholder for a future project. <i>(status: lost)</i></li>
+              <li><b>[Project Name 2]:</b> Another placeholder for a future project.</li>
             </ul>
           </div>
         </div>
@@ -312,13 +282,14 @@
         <div class="box">
           <div class="box-title">Links</div>
           <div class="box-content" id="links">
-            <p>Find me elsewhere on the net:</p>
+            <p>Find me elsewhere:</p>
             <ul>
               <li><a href="#">YouTube Channel</a> - where I post my stuff</li>
               <li><a href="#">Steam Profile</a> - what I'm playing</li>
               <li><a href="#">SoundCloud</a> - what I'm listening to / making</li>
             </ul>
-            <p style="margin-top: 15px; font-size: 11px; color: #6e554b;">Other cool places:</p>
+            
+            <p style="margin-top: 15px; font-size: 11px; color: #8a7a6e;">Other cool sites:</p>
             <ul>
               <li><a href="#">Neocities</a> - The new home of the old web.</li>
               <li><a href="#">Straw.page</a> - Inspiration for this layout.</li>
@@ -338,8 +309,8 @@
   </table>
 
   <div id="footer">
-    &copy; 202X Dess Holiday. Hosted on GitHub Pages.<br>
-    <span class="glitch-text">best viewed in a dark room.</span>
+    &copy; 2004 Your Name. Hosted on GitHub Pages.<br>
+    Best viewed in Internet Explorer 6.0 at 1024x768.
   </div>
 
 </div>
