@@ -35,7 +35,7 @@
     background-color: #2a1010;
   }
 
-  /* Главный контейнер (здесь виден background2.jpg) */
+  /* Главный контейнер (виден background2.jpg) */
   #container {
     width: 950px;
     margin: 0 auto;
@@ -55,23 +55,30 @@
   td.sidebar {
     width: 260px;
     vertical-align: top;
-    /* Убрали глухой фон, чтобы был виден background2.jpg */
     background-color: transparent;
     border-right: 2px solid #4a1414;
     padding: 0;
   }
 
-  /* Верхний цветной блок сайдбара */
+  /* Блок с аватаром */
   .sidebar-top {
-    background-color: #2c3b2d; /* Темно-зеленый */
-    height: 150px;
+    height: 180px; /* Выровнено с баннером */
     border-bottom: 2px solid #4a1414;
+    overflow: hidden;
+    background-color: #120c0c; /* На случай, если картинка не прогрузится */
+  }
+
+  .sidebar-top img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет блок без искажений */
+    display: block;
   }
 
   .sidebar-title {
-    background-color: #4a1414; /* Бордовый */
+    background-color: #4a1414;
     color: #d9cfcf;
-    font-family: "Times New Roman", Times, serif; /* Возвращен классический шрифт */
+    font-family: "Times New Roman", Times, serif;
     font-size: 16px;
     font-weight: bold;
     padding: 5px 10px;
@@ -81,7 +88,7 @@
 
   .sidebar-content {
     padding: 15px;
-    background-color: rgba(15, 10, 10, 0.85); /* Легкая подложка для читаемости текста */
+    background-color: rgba(15, 10, 10, 0.85);
   }
 
   ul.nav-list {
@@ -115,38 +122,38 @@
   /* ================= ПРАВАЯ КОЛОНКА ================= */
   td.main-content {
     vertical-align: top;
-    background-color: transparent; /* Фон просвечивает */
+    background-color: transparent;
     padding: 0;
   }
 
-  /* Баннер */
+  /* Блок с баннером */
   .main-banner {
     width: 100%;
-    height: 180px;
-    background-color: rgba(26, 31, 26, 0.8); /* Полупрозрачный темно-зеленый */
+    height: 180px; /* Выровнено с аватаром */
     border-bottom: 2px solid #4a1414;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Times New Roman", Times, serif;
-    color: #d9cfcf;
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    overflow: hidden;
+    background-color: #1a1f1a; /* На случай, если картинка не прогрузится */
+  }
+
+  .main-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   /* Контентные блоки */
   .box {
     margin: 15px;
-    background-color: rgba(20, 15, 12, 0.85); /* Полупрозрачный темный фон для читаемости */
+    background-color: rgba(20, 15, 12, 0.85);
     border: 1px solid #4a1414;
   }
 
   .box-title {
-    background-color: #3b1c1c; /* Темно-бордовый */
+    background-color: #3b1c1c;
     border-bottom: 1px solid #4a1414;
     color: #c29b9b;
-    font-family: "Times New Roman", Times, serif; /* Классический шрифт заголовков */
+    font-family: "Times New Roman", Times, serif;
     font-weight: bold;
     font-size: 15px;
     padding: 5px 10px;
@@ -177,7 +184,6 @@
     color: #c9baba;
   }
 
-  /* Разделители */
   hr {
     border: 0;
     border-top: 1px solid #3b1c1c;
@@ -206,7 +212,10 @@
       <!-- ЛЕВАЯ КОЛОНКА -->
       <td class="sidebar">
         
-        <div class="sidebar-top"></div>
+        <!-- Аватар -->
+        <div class="sidebar-top">
+          <img src="avatar.jpg" alt="Avatar">
+        </div>
 
         <div class="sidebar-title">* directory</div>
         <div class="sidebar-content">
@@ -233,24 +242,28 @@
       <!-- ПРАВАЯ КОЛОНКА -->
       <td class="main-content">
         
+        <!-- Баннер -->
         <div class="main-banner">
-          [ YOUR BANNER HERE ]
+          <img src="banner.jpg" alt="Banner">
         </div>
 
         <div class="box">
-          <div class="box-title">about the site</div>
+          <div class="box-title">about me</div>
           <div class="box-content" id="about">
-            <p>Hello and welcome to my corner of the internet. I am a placeholder text, currently residing in a digital void. I enjoy long walks on the beach and fixing broken HTML code from 2003.</p>
-            <p>This page is a work in progress. I will be updating it with more information about myself, my hobbies, and whatever else I find interesting.</p>
+            <p>Welcome to my corner of the internet. Name's December, aka hvnstillthere. Birth date: 10/06/20XX Pronouns: I/Me/Myself.</p>
+            <p>This page is a work in progress. I will be updating it with more information about myself.</p>
           </div>
         </div>
 
         <div class="box">
-          <div class="box-title">the webmaster</div>
+          <div class="box-title">interests</div>
           <div class="box-content" id="interests">
-            <p>I like: reading a lot, writing, mountains, forests, <i>ac</i> [Genre], [Band Name], fixing broken HTML code from 2003.</p>
+            <p>Recreational programming (also I'm an upcoming gamedev), music (currently just messing around in fl studio, planning to learn guitar).</p>
+            <p>I kinda enjoy all types of music, but favourite genres are indie, rock (nirvana!) and tf is Will Wood's music genre is.</p>
+            <p>Favourite game: Deltarune. Games I like: FNAF, TBOI, Elden Ring, DOS2, PoE2, Balatro, Terraria, Half-Life, Portal.</p>
+            <p>Shows I like: Rick and Morty, Hazbin Hotel, Helluva Boss, The Chosen, Gravity Falls.</p>
             <hr>
-            <p>of note: currently playing [Game Title]. reading [Book Title] by [Author].</p>
+            <p>of note: currently playing devil may cry 3 (hd collection).</p>
           </div>
         </div>
 
